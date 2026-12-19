@@ -23,7 +23,7 @@ A modern, responsive personal portfolio website showcasing my projects, skills, 
 
 ```bash
 git clone https://github.com/Mayanknishad9/Portfolio.git
-cd Portfolio
+cd Portfolio/java
 # Open index.html in browser or use a local server
 npx serve .
 ```
