@@ -1,41 +1,29 @@
 # Mayank Nishad - Personal Portfolio
 
-A modern, responsive personal portfolio website showcasing my projects, skills, experience, and open-source contributions.
+A static portfolio site: projects, skills, experience and contact links.
 
-**Live Demo**: [https://portfolio-silk-mu-96.vercel.app](https://portfolio-silk-mu-96.vercel.app)
+## Tech
 
-## ✨ Features
-- Clean, professional design with smooth animations
-- Project showcase section with links to GitHub & live demos
-- Skills & tech stack visualization
-- About / Experience timeline
-- Contact form / links
-- Fully responsive (mobile-first)
-- Fast loading & optimized for Vercel deployment
+HTML, CSS and JavaScript, with GSAP (scroll animation) and Remix Icon loaded from CDNs. No build step.
 
-## 🛠️ Tech Stack
-- HTML5
-- CSS3 (Flexbox / Grid, modern styling)
-- JavaScript (vanilla)
-- Deployed on **Vercel**
-
-## 🚀 Getting Started
+## Run locally
 
 ```bash
 git clone https://github.com/Mayanknishad9/Portfolio.git
 cd Portfolio/java
-# Open index.html in browser or use a local server
 npx serve .
 ```
 
-## 📁 Structure
+Or open `java/index.html` in a browser.
+
+## Structure
+
 ```
-Portfolio/
-├── index.html
-├── styles.css (or css/)
-├── script.js (or js/)
-├── assets/ (images, etc.)
-└── README.md
+java/
+  index.html
+  style.css
+  script.js
+  media/      images and background video
 ```
 
 ## 👤 Author
@@ -43,7 +31,3 @@ Portfolio/
 Software Engineering Expert @ xAI (SpacexAI)  
 📧 mayankn051@gmail.com  
 🔗 [GitHub](https://github.com/Mayanknishad9) | [LinkedIn](https://linkedin.com/in/mayanknishad)
-
----
-
-*Built with ❤️ for showcasing my work as a full-stack / AI-focused developer.*

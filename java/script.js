@@ -9,7 +9,7 @@ document.addEventListener("mousemove", function (dets) {
   blur.style.top = dets.y - 250 + "px";
 });
 
-var navLinks = document.querySelectorAll("#nav a");
+var navLinks = document.querySelectorAll("#nav a:not(.skip), #f2 a");
 navLinks.forEach(function (elem) {
   elem.addEventListener("mouseenter", function () {
     crsr.style.scale = 3;
@@ -25,19 +25,15 @@ navLinks.forEach(function (elem) {
   // Handle smooth scrolling for internal links
   elem.addEventListener("click", function (e) {
     const href = elem.getAttribute("href");
-    console.log("Clicked link with href:", href); // Debug: Log clicked href
-    if (href.startsWith("#") || href.startsWith(".")) {
+    if (href.startsWith("#") && typeof ScrollToPlugin !== "undefined") {
       e.preventDefault();
       const target = document.querySelector(href);
       if (target) {
-        console.log("Target found:", target); // Debug: Confirm target exists
         gsap.to(window, {
-          scrollTo: { y: target, offsetY: 50 }, // Offset for better visibility
+          scrollTo: { y: target, offsetY: document.querySelector("#nav").offsetHeight },
           duration: 1,
           ease: "power2.out"
         });
-      } else {
-        console.error("Target not found for href:", href); // Debug: Log if target is missing
       }
     }
     // External links (e.g., LinkedIn) will follow href normally
@@ -96,34 +92,10 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
     },
   });
 
-  gsap.from("#colon1", {
-    y: -70,
-    x: -70,
-    scrollTrigger: {
-      trigger: "#colon1",
-      scroller: "body",
-      start: "top 55%",
-      end: "top 45%",
-      scrub: 4,
-    },
-  });
-
-  gsap.from("#colon2", {
-    y: 70,
-    x: 70,
-    scrollTrigger: {
-      trigger: "#colon1",
-      scroller: "body",
-      start: "top 55%",
-      end: "top 45%",
-      scrub: 4,
-    },
-  });
-
-  gsap.from("#page4 h1", {
+  gsap.from("#page4 h2", {
     y: 50,
     scrollTrigger: {
-      trigger: "#page4 h1",
+      trigger: "#page4 h2",
       scroller: "body",
       start: "top 75%",
       end: "top 70%",
@@ -135,4 +107,10 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
   console.warn("GSAP or ScrollTrigger not loaded, applying fallback styles");
   document.querySelector("#nav").style.backgroundColor = "#000";
   document.querySelector("#main").style.backgroundColor = "rgba(0, 0, 0, 1)";
+}
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var bg = document.querySelector("video");
+  bg.removeAttribute("autoplay");
+  bg.pause();
 }

@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/ScrollTrigger.min.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mayank Nishad | Portfolio</title>
     <link
       rel="shortcut icon"
-      href="https://sidcupfamilygolf.com/wp-content/themes/puttosaurus/favicons/favicon-32x32.png"
-      type="image/x-icon"
+      href="media/MAYANK%20(1).png"
+      type="image/png"
     />
     <link
       href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css"
@@ -20,23 +18,26 @@
 
   <body>
     <header id="nav">
-      <img src="media\white_logo-removebg-preview.png" alt="" />
+      <a class="skip" href="#cards-container">Skip to projects</a>
+      <img src="media/white_logo-removebg-preview.png" alt="Mayank Nishad" />
       <a href="#page1">Home</a>
       <a href="#cards-container">Projects</a>
-      <a href=".scroller">Skills</a>
-      <a href="#page4">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#green-div">Experience</a>
       <a href="https://linktr.ee/mayanknishad9" target="_blank" rel="noopener">Contact</a>
     </header>
-    <div id="cursor"></div>
-    <div id="cursor-blur"></div>
+    <div id="cursor" aria-hidden="true"></div>
+    <div id="cursor-blur" aria-hidden="true"></div>
 
     <video
       autoplay
       loop
       muted
-      src="media\BGvideoPortfolio - Made with Clipchamp.mp4"
+      playsinline
+      aria-hidden="true"
+      src="media/BGvideoPortfolio - Made with Clipchamp.mp4"
     ></video>
-    <div id="main">
+    <main id="main">
       <div id="page1">
         <h1>CODE. CREATE.<br>INNOVATE.</h1>
         <h2>MAYANK NISHAD | FULL STACK DEVELOPER</h2>
@@ -45,11 +46,11 @@
           exploring data-driven solutions, and creating clean user experiences.
         </p>
         <div id="arrow">
-          <i class="ri-arrow-down-line"></i>
+          <i class="ri-arrow-down-line" aria-hidden="true"></i>
         </div>
       </div>
       <div id="page2">
-        <div class="scroller">
+        <div class="scroller" id="skills">
           <div class="scroller-inner">
             <img src="media/icons8-html-5-144.png" alt="HTML">
             <img src="media/icons8-css3-144.png" alt="CSS">
@@ -58,22 +59,22 @@
             <img src="media/icons8-nodejs-240.png" alt="Node.js">
             <img src="media/icons8-spring-boot-250.png" alt="Spring Boot">
             <img src="media/java.png" alt="Java">
-            <img src="media/icons8-html-5-144.png" alt="HTML">
-            <img src="media/icons8-css3-144.png" alt="CSS">
-            <img src="media/icons8-javascript-144.png" alt="JavaScript">
-            <img src="media/icons8-react-200.png" alt="React">
-            <img src="media/icons8-nodejs-240.png" alt="Node.js">
-            <img src="media/icons8-spring-boot-250.png" alt="Spring Boot">
-            <img src="media/java.png" alt="Java">
+            <img src="media/icons8-html-5-144.png" alt="">
+            <img src="media/icons8-css3-144.png" alt="">
+            <img src="media/icons8-javascript-144.png" alt="">
+            <img src="media/icons8-react-200.png" alt="">
+            <img src="media/icons8-nodejs-240.png" alt="">
+            <img src="media/icons8-spring-boot-250.png" alt="">
+            <img src="media/java.png" alt="">
           </div>
         </div>
         <div id="about-us">
           <img
             src="https://static.vecteezy.com/system/resources/previews/020/336/451/non_2x/infosys-logo-infosys-icon-free-free-vector.jpg"
-            alt=""
+            alt="Infosys logo"
           />
           <div id="about-us-in">
-            <h3>WHO AM I?</h3>
+            <h2>WHO AM I?</h2>
             <p>
               A tech enthusiast driven by curiosity and creativity. Certified in IBM Data Analysis
               and experienced with Infosys. Whether building MERN applications or analyzing datasets,
@@ -83,50 +84,70 @@
           </div>
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD1_tY_mXnWLucJFIB8A6VgBapHvRKjH9Z8A&s"
-            alt=""
+            alt="Cisco logo"
           />
         </div>
         <div id="cards-container">
-          <div class="card" id="card1">
+          <h2 class="sr-only">Projects</h2>
+          <div class="card" id="card1" tabindex="0">
             <div class="overlay">
-              <h4>Forest Fire<br> Prediction</h4>
+              <h3>Forest Fire<br> Prediction</h3>
               <p>
                 I have Built this for ISRO, ML-powered web app with GIS-style UI for predicting forest fire spread patterns,
                 combining data science with practical environmental applications.
               </p>
             </div>
           </div>
-          <div class="card" id="card2">
+          <div class="card" id="card2" tabindex="0">
             <div class="overlay">
-              <h4>Project Drishti</h4>
+              <h3>Project Drishti</h3>
               <p>
                 We built a project for Google Cloud's Agentic AI Hackathon called Drishti an AI-powered command center designed to enhance safety and coordination at large-scale public events.
                 <br>It uses real-time data and intelligent agents to detect risks early and assist authorities in preventing disasters.
               </p>
             </div>
           </div>
-          <div class="card" id="card3">
+          <div class="card" id="card3" tabindex="0">
             <div class="overlay">
-              <h4>FinBot Connect</h4>
+              <h3>FinBot Connect</h3>
               <p>
                 Airothon Hackathon, FinBot Connect is a smart personal finance assistant that helps users manage budgets, track expenses, 
                 and get AI-powered insights all through a simple and intuitive chat interface. Designed to make financial planning effortless and personalized.
               </p>
             </div>
           </div>
+          <div class="card tool" id="card4" data-name="agentleak">
+            <div class="overlay">
+              <h3>agent<wbr>leak</h3>
+              <p>
+                Finds the API keys and passwords that AI coding agents saved in their local session logs, and redacts them.
+              </p>
+              <a href="https://github.com/Mayanknishad9/agentleak" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: agentleak</span></a>
+            </div>
+          </div>
+          <div class="card tool" id="card5" data-name="reclaimdev">
+            <div class="overlay">
+              <h3>reclaim<wbr>dev</h3>
+              <p>
+                Finds and frees the disk space developer tools use: package caches, old build folders, local AI models and WSL/Docker disks.
+              </p>
+              <a href="https://github.com/Mayanknishad9/reclaimdev" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: reclaimdev</span></a>
+            </div>
+          </div>
+          <div class="card tool" id="card6" data-name="merge-ready">
+            <div class="overlay">
+              <h3>merge-<wbr>ready</h3>
+              <p>
+                Agent skills for getting open source pull requests merged: find a free issue, claim it, run preflight checks, open the PR and answer reviews.
+              </p>
+              <a href="https://github.com/Mayanknishad9/merge-ready" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: merge-ready</span></a>
+            </div>
+          </div>
         </div>
         <div id="green-div">
-          <img
-            src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/dots-side.svg"
-            alt=""
-          />
-          <h4>
+          <h2>
             CURRENTLY INTERNING AT INFOSYS | AI & DATA SCIENCE SPECIALIST
-          </h4>
-          <img
-            src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/dots-side.svg"
-            alt=""
-          />
+          </h2>
         </div>
       </div>
       <div id="page3">
@@ -135,22 +156,12 @@
           I’m currently interned at Infosys and working on real-world projects that challenge my creativity and technical skills.
           I’m driven by a passion for full-stack development and constantly learning to bridge the gap between data and product."
         </p>
-        <img
-          id="colon1"
-          src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/quote-left.svg"
-          alt=""
-        />
-        <img
-          id="colon2"
-          src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/quote-right.svg"
-          alt=""
-        />
       </div>
       <div id="page4">
-        <h1>LET'S COLLABORATE!</h1>
+        <h2>LET'S COLLABORATE!</h2>
         <div class="elem">
           <a href="https://github.com/Mayanknishad9" target="_blank" rel="noopener">
-            <h2>MY PROJECTS</h2>
+            <h3>MY PROJECTS</h3>
             <img
               src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXZhaWNtb2UzaGMybGMzZnN2M2h3dm9zbjl3Y2VuMThjcWsweGJuMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9xmjP6FkdINCA6Ucp4/giphy.gif"
               alt=""
@@ -159,7 +170,7 @@
         </div>
         <div class="elem">
           <a href="https://drive.google.com/file/d/1JWjXmIzjvpojk1H2zWTn0yWhzjAI_jsc/view?usp=sharing" target="_blank" rel="noopener">
-            <h2>MY RESUME</h2>
+            <h3>MY RESUME</h3>
             <img
               src="https://media1.tenor.com/m/RoosU2UFlloAAAAC/the-muppet-kermit-the-frog.gif"
               alt=""
@@ -168,7 +179,7 @@
         </div>
         <div class="elem">
           <a href="https://linktr.ee/mayanknishad9" target="_blank" rel="noopener">
-            <h2>CONTACT ME</h2>
+            <h3>CONTACT ME</h3>
             <img
               src="https://media.tenor.com/WCWXhKSRCwwAAAAi/shaka-call-me.gif"
               alt=""
@@ -176,38 +187,34 @@
           </a>
         </div>
       </div>
-      <div id="footer">
-        <img
-          src="https://eiwgew27fhz.exactdn.com/wp-content/themes/puttosaurus/img/dots-footer.svg"
-          alt=""
-        />
+    </main>
+      <footer id="footer">
         <div id="f1">
           <img
-            src="media\black_logo-removebg-preview.png"
-            alt=""
+            src="media/black_logo-removebg-preview.png"
+            alt="Mayank Nishad Portfolio"
           />
         </div>
         <div id="f2">
-          <h3>Projects</h3>
-          <h3>Skills</h3>
-          <h3>Experience</h3>
+          <a href="#cards-container">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#green-div">Experience</a>
         </div>
         <div id="f3">
-          <h3>Certifications</h3>
-          <h3>Education</h3>
-          <h3>Contact</h3>
+          <span>Certifications</span>
+          <span>Education</span>
+          <a href="https://linktr.ee/mayanknishad9" target="_blank" rel="noopener">Contact</a>
         </div>
         <div id="f4">
-          <h4>
+          <address>
             Lucknow, Uttar Pradesh<br />
             India<br /><br />
-            Email: mayankn051@gmail.com<br />
-            Phone: +91 8318177907<br />
-            LinkedIn: linkedin.com/in/mayanknishad
-          </h4>
+            Email: <a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a><br />
+            Phone: <a href="tel:+918318177907">+91 8318177907</a><br />
+            LinkedIn: <a href="https://linkedin.com/in/mayanknishad" target="_blank" rel="noopener">linkedin.com/in/mayanknishad</a>
+          </address>
         </div>
-      </div>
-    </div>
+      </footer>
 
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js"
