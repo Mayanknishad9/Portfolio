@@ -34,6 +34,7 @@ java/
   common.js     sound, theme, parrot, mustard field
   home.js       skyline, game, lantern, cassette, contribution graph
   banners.js    motion for the two project banners in index.html
+  Mayank_Nishad_Resume.pdf   resume, without the phone number
   projects.js   trunks
   llms.txt      plain-text profile, shown in the "Agent" view
   img/          screenshots and photo
