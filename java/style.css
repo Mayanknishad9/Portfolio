@@ -179,6 +179,11 @@ footer { padding: 78px 0 126px }
 .chain { display: block; width: 6px; height: 178px; margin: auto; background: repeating-linear-gradient(#6b7080 0 6px, #3c404d 6px 9px, transparent 9px 11px) }
 .lantern canvas { width: 64px; height: 80px }
 [data-theme="dark"] .lantern canvas { filter: drop-shadow(0 0 16px #ff9d2e99) }
+#player { position: fixed; z-index: 6; right: 20px; bottom: 20px; width: min(300px, 100% - 32px); padding: 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); box-shadow: 0 12px 40px #0006 }
+#player p { padding: 6px 40px 10px 8px; font-weight: 600 }
+#player button { position: absolute; right: 10px; top: 8px; width: 30px; height: 30px; font-size: 20px; line-height: 1; border-radius: 9px }
+#player button:hover { background: var(--hover) }
+#player iframe { display: block; width: 100%; height: 200px; border: 0; border-radius: 13px }
 .petal { position: fixed; z-index: 9; width: 6px; height: 6px; pointer-events: none }
 
 /* Projects page */

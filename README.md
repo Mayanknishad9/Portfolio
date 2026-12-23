@@ -22,7 +22,7 @@ npx serve .
 
 ## Music
 
-The cassette plays `java/music.mp3` on a loop. Without that file it plays a short built-in tune.
+The cassette plays a song from the artist’s own YouTube channel. To change it, set `SONG` in `java/home.js` to another video ID and update the title there and in `index.html`.
 
 ## Structure
 

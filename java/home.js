@@ -33,35 +33,29 @@ $('#sound').onclick = () => { muted = !muted; store.set('sound', muted ? 'off' :
   el.onclick = () => { flipTheme(); if (!pull && MOTION) Motion.animate(0, 0, { ...spring, velocity: 700, onUpdate: v => { el.style.translate = `0 ${v}px` } }); pull = 0 }
 }
 
-/* Cassette: plays music.mp3 on a loop. Without that file it plays a short tune written for this page. */
-const TUNE = [0, 4, 7, 9, 7, 4, 2, 4, 0, 4, 7, 11, 12, 11, 7, 9, 7, 6, 4, 7, 4, 2, 0, 2, 4, 6, 7, 4, 2, 4, 0, null]
-let tapeTimer, reel = 0, song
+/* Cassette: plays "Aisay Kaisay" from Hasan Raheem's own YouTube channel, in a small player. Nothing loads from YouTube before the click. */
+const SONG = 'wS7wz14Q4Yg'
+let tapeTimer, reel = 0
 function drawTape() {
   const c = $('#tape canvas').getContext('2d'), rows = ['.kkkkkkkkkkkkkkkkkkkk.', 'krrrrrrrrrrrrrrrrrrrrk', 'krwwwwwwwwwwwwwwwwwwrk', 'krwyyyyyyyyyyyyyyyywrk', 'krwwwwwwwwwwwwwwwwwwrk', 'krkkkkkkkkkkkkkkkkkkrk', 'krkk....kkkkkk....kkrk', 'krkk....kkkkkk....kkrk', 'krkk....kkkkkk....kkrk', 'krkk....kkkkkk....kkrk', 'krkkkkkkkkkkkkkkkkkkrk', 'krrrrrrrrrrrrrrrrrrrrk', 'krrrrkkkkkkkkkkkkrrrrk', 'krrrkkwkkkkkkkkwkkrrrk', '.kkkkkkkkkkkkkkkkkkkk.']
   c.clearRect(0, 0, 22, 15)
   sprite(c, rows, { k: '#26262b', r: '#e2574c', w: '#f4ecd8', y: '#f5b041' })
   for (const x of [4, 14]) sprite(c, reel % 2 ? ['.ww.', 'wkkw', 'wkkw', '.ww.'] : ['w..w', '.ww.', '.ww.', 'w..w'], { w: '#fff', k: '#26262b' }, x, 6)
 }
-function stopTape() { clearInterval(tapeTimer); tapeTimer = 0; song?.pause(); $('#tape').setAttribute('aria-pressed', false); $('#tape').setAttribute('aria-label', 'Play a tune') }
+function tapeOn(on) { $('#tape').setAttribute('aria-pressed', on); $('#tape').setAttribute('aria-label', on ? 'Stop the song' : 'Play Aisay Kaisay by Hasan Raheem'); $('#player').hidden = !on }
+function stopTape() { clearInterval(tapeTimer); tapeTimer = 0; $('#player iframe')?.remove(); tapeOn(false) }
 $('#tape').onclick = () => {
   if (tapeTimer) return stopTape()
   if (muted) { muted = false; store.set('sound', 'on'); showSound() }
-  let i = 0
-  const step = () => {
-    const n = TUNE[i % TUNE.length]
-    if (n !== null) { note(293.7 * 2 ** (n / 12), 0, .5, .06, 'triangle'); note(587.3 * 2 ** (n / 12), 0, .2, .015, 'sine') }
-    if (i % 4 === 0) note(73.4, 0, .28, .12, 'sine')
-    if (i % 8 === 4) note(110, 0, .2, .07, 'sine')
-    i++; reel++; drawTape()
-  }
-  const spin = tapeTimer = setInterval(() => { reel++; drawTape() }, 230)
-  song ??= Object.assign(new Audio('music.mp3'), { loop: true, volume: .6 })
-  song.play().catch(() => {
-    if (tapeTimer !== spin) return // stopped before the file was found missing
-    clearInterval(spin); song = null; step(); tapeTimer = setInterval(step, 230)
-  })
-  $('#tape').setAttribute('aria-pressed', true); $('#tape').setAttribute('aria-label', 'Stop the tune')
+  const f = document.createElement('iframe')
+  f.title = 'Aisay Kaisay by Hasan Raheem, on YouTube'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'
+  f.src = `https://www.youtube-nocookie.com/embed/${SONG}?autoplay=1&loop=1&playlist=${SONG}&playsinline=1`
+  $('#player').append(f)
+  tapeTimer = setInterval(() => { reel++; drawTape() }, 230)
+  tapeOn(true)
 }
+$('#player button').onclick = () => { stopTape(); $('#tape').focus({ preventScroll: true }) }
+tapeOn(false)
 drawTape()
 
 /* Human and agent views. The agent view shows llms.txt, so there is one copy of the text. */
