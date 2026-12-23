@@ -30,6 +30,8 @@ canvas { image-rendering: pixelated }
 
 /* Banner */
 .banner { position: relative; height: 207px; border-radius: 24px; overflow: hidden; background: #1d2547; user-select: none }
+#banner.playing { height: 280px; touch-action: none }
+.playing #sky { touch-action: none }
 #sky { width: 100%; height: 100%; touch-action: pan-y }
 .seg { position: absolute; left: 19px; top: 17px; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 10px; background: #111 }
 .seg::before { content: ""; position: absolute; inset: 4px 50% 4px 4px; border-radius: 7px; background: #eee; transition: translate .3s cubic-bezier(.3, 1.4, .5, 1) }
@@ -50,11 +52,18 @@ canvas { image-rendering: pixelated }
 .dots [aria-pressed="true"]::before { width: 14px; background: #fff }
 .hud { position: absolute; inset: 0; font: 700 14px/1.2 ui-monospace, Consolas, monospace; color: #fff; text-shadow: 1px 1px 0 #000, 0 0 6px #000a; pointer-events: none; white-space: pre }
 .score { position: absolute; left: 16px; top: 13px }
-#place { position: absolute; left: 14px; top: 38px; display: grid; gap: 1px; padding: 5px 9px; border-radius: 9px; background: #111c; font-size: 12px }
+#place { position: absolute; left: 14px; max-width: calc(100% - 28px); white-space: normal; top: 38px; display: grid; gap: 1px; padding: 5px 9px; border-radius: 9px; background: #111c; font-size: 12px }
 #place b { font-size: 14px; color: #ffd23f }
 body:has(.playing) .parrot { visibility: hidden }
 #card { position: absolute; inset: 44px 0 auto; padding: 0 16px; white-space: normal; text-align: center; display: grid; gap: 12px; font-size: 13px }
 #card b { font-size: 27px; color: #ffd23f; letter-spacing: 1px }
+.pads { position: absolute; inset: auto 12px 12px; display: none; justify-content: space-between; pointer-events: none }
+.pads div { height: 54px; display: flex; border-radius: 27px; background: #1118; box-shadow: inset 0 0 0 1px #fff5; pointer-events: auto; touch-action: none }
+.pads i { width: 62px; margin: auto; border: solid transparent; border-width: 9px 0; height: 0; position: relative }
+.pads i::before { content: ""; position: absolute; left: 24px; top: -9px; border: 9px solid transparent; border-left: 14px solid #fff }
+.pads i:first-child:not(:last-child) { rotate: 180deg }
+#hop i { rotate: -90deg }
+@media (pointer: coarse) { #banner.playing { height: 340px } .playing #sky { height: calc(100% - 78px) } .pads { display: flex } }
 #quit { position: absolute; right: 10px; top: 9px; width: 30px; height: 30px; border-radius: 9px; background: #111c; font-size: 20px; line-height: 1; pointer-events: auto }
 
 /* Profile */
@@ -229,6 +238,7 @@ dialog form button:hover { background: var(--hover) }
 @media (max-width: 720px) {
   .page { padding-top: 24px }
   .banner { height: 220px }
+  .games { flex-direction: column; align-items: flex-end; right: 12px; bottom: 18px }
   .profile { margin: -50px 12px 0 }
   .profile div { padding-top: 57px }
   .tape { top: 83px; right: -4px }
