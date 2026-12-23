@@ -1,6 +1,6 @@
 # Mayank Nishad
 
-> Data Science student at Manipal University Jaipur, based in Lucknow, India. Makes the coding datasets that train AI models at SpacexAI. Builds open source developer tools and air quality models, and contributes to Meshery, Cloudflare and Keploy.
+> Ex-Software Engineering Expert at SpacexAI, making the coding datasets that train AI models. Data Science student at Manipal University Jaipur, based in Lucknow, India. Builds open source developer tools and air quality models, and contributes to Meshery, Cloudflare and Keploy.
 
 ## Work
 - SpacexAI, Software Engineering Expert (May 2026 to now): created software engineering datasets used to train, evaluate and debug large language models.
