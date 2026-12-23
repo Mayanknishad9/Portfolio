@@ -12,7 +12,8 @@
   const cam = new T.PerspectiveCamera(40, 1, 2, 1600), hemi = new T.HemisphereLight('#ffffff', '#b99f7a', 2), sun = new T.DirectionalLight('#fff0d0', 2.6)
   scene.add(hemi, sun, sun.target); scene.background = new T.Color('#9fd6f0'); scene.fog = new T.Fog('#9fd6f0', 150, 420)
   sun.castShadow = true; sun.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 260 }); sun.shadow.normalBias = .6; sun.shadow.bias = -.0006
-  function size() { R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2)); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix() }
+  let sharp = 1, slow = 0
+  function size() { R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2) * sharp); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix() }
   addEventListener('resize', size); size()
 
   /* People are pixel drawings standing up in the 3D world. Every outfit gets one sheet: 4 directions across, poses down */
@@ -254,7 +255,7 @@
   if (best) $('#record').textContent = `Your best: ${best.toLocaleString('en-IN')}`
   if (rival) $('#record').textContent = `A friend scored ${rival.toLocaleString('en-IN')}. Your turn.`
   let last = 0, bank = 0
-  function frame(now) { requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; if (state === 'play') for (bank = Math.min(.1, bank + dt); bank >= 1 / 60; bank -= 1 / 60) { update(1 / 60); if (state !== 'play') break } draw(now, dt) }
+  function frame(now) { requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; slow = Math.max(0, slow + (dt > .029 ? 1 : -1)); if (slow > 90 && sharp > .5) { slow = 0; sharp -= .2; size() } if (state === 'play') for (bank = Math.min(.1, bank + dt); bank >= 1 / 60; bank -= 1 / 60) { update(1 / 60); if (state !== 'play') break } draw(now, dt) }
   requestAnimationFrame(frame)
   window.RUSH = { me, start, finish, R, get s() { return { state, time, score, combo, top, trips, hero, goalKey, npcs: npcs.length, tri: R.info.render.triangles, calls: R.info.render.calls } }, set time(v) { time = v }, set clock(v) { clock = v }, set combo(v) { combo = v; hold = 4 }, set bot(f) { bot = f }, get coins() { return coins }, get npcs() { return npcs }, get goal() { return goal }, add, route: () => w.route(dist, me.x, me.y), update } // for tests
 }
