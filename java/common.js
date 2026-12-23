@@ -84,6 +84,11 @@ if (!calm) {
     if (!near) clear = true
     if (!near || state !== 'fly' || !(clear || e.type === 'pointerdown')) return
     clear = false; go('fall', performance.now())
+    if (e.type === 'pointerdown') { // the tap was for the parrot, not for a link or button under it
+      const stop = c => { c.preventDefault(); c.stopImmediatePropagation() }
+      addEventListener('click', stop, { capture: true, once: true })
+      setTimeout(() => removeEventListener('click', stop, true), 700)
+    }
     vx = Math.max(-3, Math.min(3, (x + 22 - e.clientX) * .15)); vy = -4; spin = side * 11
     // A first tap on a phone unlocks sound only when the finger lifts.
     if (e.type === 'pointerdown' && navigator.userActivation?.hasBeenActive === false) addEventListener('pointerup', () => setTimeout(squawk), { once: true })
