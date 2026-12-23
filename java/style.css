@@ -64,7 +64,7 @@ h1 { font-size: 23px; line-height: 26px; letter-spacing: -.01em }
 .tape { position: absolute; right: 2px; top: 60px; pointer-events: auto; rotate: -8deg; transition: scale .2s, rotate .2s; filter: drop-shadow(0 4px 6px #0006) }
 .tape:hover { scale: 1.08; rotate: 0deg }
 .tape canvas { width: 66px; height: 45px }
-.bio { margin: 16px 19px 0; font-size: 17px; line-height: 22px; font-weight: 500 }
+.bio { margin: 16px 19px 0; font-size: 17px; line-height: 24px; font-weight: 500; max-width: 720px }
 .bio span { display: inline-block; white-space: pre }
 .social { display: flex; gap: 6px; margin: 12px 14px 0 }
 .social a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; transition: translate .2s, background .2s }
@@ -75,9 +75,9 @@ h1 { font-size: 23px; line-height: 26px; letter-spacing: -.01em }
 .page h2 { font-size: 24px; line-height: 27px; letter-spacing: -.01em }
 #human > section { margin-top: 32px }
 #work { margin-left: 3px }
-.jobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px }
+.jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 15px }
 .box, .job { position: relative; border: 1px solid var(--line); border-radius: 24px; transition: border-color .2s }
-.job { display: flex; align-items: center; gap: 12px; height: 70px; padding: 0 12px; border-radius: 20px; overflow: hidden }
+.job { display: flex; align-items: center; gap: 11px; height: 70px; padding: 0 6px 0 12px; border-radius: 20px; overflow: hidden }
 .job::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .25s; background: radial-gradient(140px at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--ink) 11%, transparent), transparent) }
 .job:hover::before { opacity: 1 }
 a.job:hover, .box:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--bg)) }
@@ -86,10 +86,11 @@ a.job:hover, .box:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(-
 .mono { display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; background: #1f7a4d }
 .edunet { background: #b3472b }
 .job div { min-width: 0 }
+.job h3 { font-size: 16px; white-space: nowrap }
 .page h3 { font-size: 16.5px; line-height: 21px; font-weight: 600 }
 .job p, .graph p { color: var(--soft); white-space: nowrap }
 .job p { letter-spacing: -.01em; margin-top: 2px }
-.now { display: inline-block; margin-left: 3px; padding: 1px 5px; border: 1px solid; border-radius: 5px; font-size: 10.500px; color: var(--now); vertical-align: 1px }
+.now { display: inline-block; margin-left: 1px; padding: 1px 4px; border: 1px solid; border-radius: 5px; font-size: 10.500px; line-height: 13px; font-weight: 400; color: var(--now); vertical-align: 2px }
 
 /* Contributions */
 #human > .graph { margin-top: 16px; padding: 18px 19px 16px }
@@ -178,12 +179,14 @@ dialog form button { width: 34px; height: 34px; font-size: 22px; border-radius: 
 dialog form button:hover { background: var(--hover) }
 
 @media (max-width: 1180px) { .lantern { display: none } }
+@media (max-width: 860px) { .jobs { grid-template-columns: 1fr 1fr } }
 @media (max-width: 720px) {
   .page { padding-top: 24px }
   .banner { height: 220px }
   .profile { margin: -50px 12px 0 }
   .profile div { padding-top: 57px }
-  .tape { top: 160px; right: 0 }
+  .tape { top: 83px; right: -4px }
+  .tape canvas { width: 48px; height: 33px }
   .bio { margin: 20px 12px 0 }
   .social { margin: 16px 7px 0 }
   .jobs, #human > .work { grid-template-columns: 1fr }

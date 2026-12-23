@@ -1,9 +1,9 @@
 # Mayank Nishad
 
-> Software engineer in Lucknow, India. Builds open source developer tools and machine learning products.
+> Data Science student at Manipal University Jaipur, based in Lucknow, India. Makes the coding datasets that train AI models at SpacexAI. Builds open source developer tools and air quality models, and contributes to Meshery, Cloudflare and Keploy.
 
 ## Work
-- xAI, Software Engineering Expert (May to Dec 2026): created software engineering datasets used to train, evaluate and debug large language models.
+- SpacexAI, Software Engineering Expert (May 2026 to now): created software engineering datasets used to train, evaluate and debug large language models.
 - Matiyari Technology, Technical Specialist, part-time (Mar 2025 to now): leads R&D and pilot planning for KAAI, an air purifier that uses living microalgae.
 - Infosys Springboard, Software Engineering Intern (2025): built FraudGuard, a fraud detection demo with a FastAPI model service and a Next.js dashboard.
 - Edunet Foundation, Frontend Developer Intern (Aug to Sept 2025): built reusable React and Redux components for an e-learning platform.
