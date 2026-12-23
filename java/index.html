@@ -1,238 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mayank Nishad | Portfolio</title>
-    <link
-      rel="shortcut icon"
-      href="media/MAYANK%20(1).png"
-      type="image/png"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayank Nishad | Software engineer in Lucknow, India</title>
+<meta name="description" content="Mayank Nishad builds open source developer tools and machine learning products. Software Engineering Expert at xAI and Data Science student at Manipal University Jaipur.">
+<meta property="og:title" content="Mayank Nishad">
+<meta property="og:description" content="Open source developer tools and machine learning products.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-red-rho-87.vercel.app/">
+<meta property="og:image" content="https://portfolio-red-rho-87.vercel.app/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/mayank.webp" type="image/webp">
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch { document.documentElement.dataset.theme = 'dark' }
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
 
-  <body>
-    <header id="nav">
-      <a class="skip" href="#cards-container">Skip to projects</a>
-      <img src="media/white_logo-removebg-preview.png" alt="Mayank Nishad" />
-      <a href="#page1">Home</a>
-      <a href="#cards-container">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#green-div">Experience</a>
-      <a href="https://linktr.ee/mayanknishad9" target="_blank" rel="noopener">Contact</a>
-    </header>
-    <div id="cursor" aria-hidden="true"></div>
-    <div id="cursor-blur" aria-hidden="true"></div>
+  <header>
+    <div class="banner">
+      <canvas id="sky" role="img" aria-label="Pixel drawing of the Lucknow skyline, with the sky at the current time there and a kite in the air"></canvas>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Page version">
+          <button type="button" data-view="human" aria-pressed="true">Human</button>
+          <button type="button" data-view="agent" aria-pressed="false">Agent</button>
+        </div>
+        <div class="tools">
+          <button type="button" class="chip clock" id="clock" title="Move the sky forward three hours">Lucknow</button>
+          <button type="button" class="chip" id="pause">Pause</button>
+          <button type="button" class="chip" id="theme">Theme</button>
+        </div>
+      </div>
+    </div>
+    <div class="id">
+      <img src="img/mayank.webp" width="112" height="112" alt="Mayank Nishad">
+      <div>
+        <h1>Mayank Nishad</h1>
+        <p>Lucknow, India</p>
+      </div>
+    </div>
+  </header>
 
-    <video
-      autoplay
-      loop
-      muted
-      playsinline
-      aria-hidden="true"
-      src="media/BGvideoPortfolio - Made with Clipchamp.mp4"
-    ></video>
-    <main id="main">
-      <div id="page1">
-        <h1>CODE. CREATE.<br>INNOVATE.</h1>
-        <h2>MAYANK NISHAD | FULL STACK DEVELOPER</h2>
-        <p>
-          Aspiring Full Stack Developer and Data Enthusiast passionate about building scalable web apps, 
-          exploring data-driven solutions, and creating clean user experiences.
+  <main id="content">
+    <div id="human">
+      <section class="intro">
+        <p class="lead">I build open source tools for developers, and models that forecast India’s air.</p>
+        <p class="links">
+          <a class="btn" href="mailto:mayankn051@gmail.com">Email me</a>
+          <a href="https://drive.google.com/file/d/1JWjXmIzjvpojk1H2zWTn0yWhzjAI_jsc/view?usp=sharing">Resume</a>
+          <a href="https://github.com/Mayanknishad9">GitHub</a>
+          <a href="https://linkedin.com/in/mayanknishad">LinkedIn</a>
+          <a href="https://dev.to/mayanknishad9">Dev.to</a>
         </p>
-        <div id="arrow">
-          <i class="ri-arrow-down-line" aria-hidden="true"></i>
-        </div>
-      </div>
-      <div id="page2">
-        <div class="scroller" id="skills">
-          <div class="scroller-inner">
-            <img src="media/icons8-html-5-144.png" alt="HTML">
-            <img src="media/icons8-css3-144.png" alt="CSS">
-            <img src="media/icons8-javascript-144.png" alt="JavaScript">
-            <img src="media/icons8-react-200.png" alt="React">
-            <img src="media/icons8-nodejs-240.png" alt="Node.js">
-            <img src="media/icons8-spring-boot-250.png" alt="Spring Boot">
-            <img src="media/java.png" alt="Java">
-            <img src="media/icons8-html-5-144.png" alt="">
-            <img src="media/icons8-css3-144.png" alt="">
-            <img src="media/icons8-javascript-144.png" alt="">
-            <img src="media/icons8-react-200.png" alt="">
-            <img src="media/icons8-nodejs-240.png" alt="">
-            <img src="media/icons8-spring-boot-250.png" alt="">
-            <img src="media/java.png" alt="">
-          </div>
-        </div>
-        <div id="about-us">
-          <img
-            src="https://static.vecteezy.com/system/resources/previews/020/336/451/non_2x/infosys-logo-infosys-icon-free-free-vector.jpg"
-            alt="Infosys logo"
-          />
-          <div id="about-us-in">
-            <h2>WHO AM I?</h2>
-            <p>
-              A tech enthusiast driven by curiosity and creativity. Certified in IBM Data Analysis
-              and experienced with Infosys. Whether building MERN applications or analyzing datasets,
-              I love turning ideas into impactful solutions. Currently diving deeper into Java, 
-              Spring Boot, and system design.
-            </p>
-          </div>
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD1_tY_mXnWLucJFIB8A6VgBapHvRKjH9Z8A&s"
-            alt="Cisco logo"
-          />
-        </div>
-        <div id="cards-container">
-          <h2 class="sr-only">Projects</h2>
-          <div class="card" id="card1" tabindex="0">
-            <div class="overlay">
-              <h3>Forest Fire<br> Prediction</h3>
-              <p>
-                I have Built this for ISRO, ML-powered web app with GIS-style UI for predicting forest fire spread patterns,
-                combining data science with practical environmental applications.
-              </p>
-            </div>
-          </div>
-          <div class="card" id="card2" tabindex="0">
-            <div class="overlay">
-              <h3>Project Drishti</h3>
-              <p>
-                We built a project for Google Cloud's Agentic AI Hackathon called Drishti an AI-powered command center designed to enhance safety and coordination at large-scale public events.
-                <br>It uses real-time data and intelligent agents to detect risks early and assist authorities in preventing disasters.
-              </p>
-            </div>
-          </div>
-          <div class="card" id="card3" tabindex="0">
-            <div class="overlay">
-              <h3>FinBot Connect</h3>
-              <p>
-                Airothon Hackathon, FinBot Connect is a smart personal finance assistant that helps users manage budgets, track expenses, 
-                and get AI-powered insights all through a simple and intuitive chat interface. Designed to make financial planning effortless and personalized.
-              </p>
-            </div>
-          </div>
-          <div class="card tool" id="card4" data-name="agentleak">
-            <div class="overlay">
-              <h3>agent<wbr>leak</h3>
-              <p>
-                Finds the API keys and passwords that AI coding agents saved in their local session logs, and redacts them.
-              </p>
-              <a href="https://github.com/Mayanknishad9/agentleak" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: agentleak</span></a>
-            </div>
-          </div>
-          <div class="card tool" id="card5" data-name="reclaimdev">
-            <div class="overlay">
-              <h3>reclaim<wbr>dev</h3>
-              <p>
-                Finds and frees the disk space developer tools use: package caches, old build folders, local AI models and WSL/Docker disks.
-              </p>
-              <a href="https://github.com/Mayanknishad9/reclaimdev" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: reclaimdev</span></a>
-            </div>
-          </div>
-          <div class="card tool" id="card6" data-name="merge-ready">
-            <div class="overlay">
-              <h3>merge-<wbr>ready</h3>
-              <p>
-                Agent skills for getting open source pull requests merged: find a free issue, claim it, run preflight checks, open the PR and answer reviews.
-              </p>
-              <a href="https://github.com/Mayanknishad9/merge-ready" target="_blank" rel="noopener">View on GitHub<span class="sr-only">: merge-ready</span></a>
-            </div>
-          </div>
-        </div>
-        <div id="green-div">
-          <h2>
-            CURRENTLY INTERNING AT INFOSYS | AI & DATA SCIENCE SPECIALIST
-          </h2>
-        </div>
-      </div>
-      <div id="page3">
-        <p>
-          "Hi, I’m a second-year B.Tech student in Computer Science (Data Science) at Manipal University Jaipur.
-          I’m currently interned at Infosys and working on real-world projects that challenge my creativity and technical skills.
-          I’m driven by a passion for full-stack development and constantly learning to bridge the gap between data and product."
-        </p>
-      </div>
-      <div id="page4">
-        <h2>LET'S COLLABORATE!</h2>
-        <div class="elem">
-          <a href="https://github.com/Mayanknishad9" target="_blank" rel="noopener">
-            <h3>MY PROJECTS</h3>
-            <img
-              src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXZhaWNtb2UzaGMybGMzZnN2M2h3dm9zbjl3Y2VuMThjcWsweGJuMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9xmjP6FkdINCA6Ucp4/giphy.gif"
-              alt=""
-            />
-          </a>
-        </div>
-        <div class="elem">
-          <a href="https://drive.google.com/file/d/1JWjXmIzjvpojk1H2zWTn0yWhzjAI_jsc/view?usp=sharing" target="_blank" rel="noopener">
-            <h3>MY RESUME</h3>
-            <img
-              src="https://media1.tenor.com/m/RoosU2UFlloAAAAC/the-muppet-kermit-the-frog.gif"
-              alt=""
-            />
-          </a>
-        </div>
-        <div class="elem">
-          <a href="https://linktr.ee/mayanknishad9" target="_blank" rel="noopener">
-            <h3>CONTACT ME</h3>
-            <img
-              src="https://media.tenor.com/WCWXhKSRCwwAAAAi/shaka-call-me.gif"
-              alt=""
-            />
-          </a>
-        </div>
-      </div>
-    </main>
-      <footer id="footer">
-        <div id="f1">
-          <img
-            src="media/black_logo-removebg-preview.png"
-            alt="Mayank Nishad Portfolio"
-          />
-        </div>
-        <div id="f2">
-          <a href="#cards-container">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#green-div">Experience</a>
-        </div>
-        <div id="f3">
-          <span>Certifications</span>
-          <span>Education</span>
-          <a href="https://linktr.ee/mayanknishad9" target="_blank" rel="noopener">Contact</a>
-        </div>
-        <div id="f4">
-          <address>
-            Lucknow, Uttar Pradesh<br />
-            India<br /><br />
-            Email: <a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a><br />
-            Phone: <a href="tel:+918318177907">+91 8318177907</a><br />
-            LinkedIn: <a href="https://linkedin.com/in/mayanknishad" target="_blank" rel="noopener">linkedin.com/in/mayanknishad</a>
-          </address>
-        </div>
-      </footer>
+      </section>
 
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js"
-      integrity="sha512-qF6akR/fsZAB4Co1QDDnUXWnaQseLGXoniuSuSlPQK6+aWhlMZcHzkasCSlnWoe+TJuudlka1/IQ01Dnhgq95g=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/ScrollTrigger.min.js"
-      integrity="sha512-IHDCHrefnBT3vOCsvdkMvJF/MCPz/nBauQLzJkupa4Gn4tYg5a6VGyzIrjo6QAUy3We5HFOZUlkUpP0dkgE60A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/ScrollToPlugin.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+      <section aria-labelledby="work">
+        <h2 id="work">Work</h2>
+        <ul class="rows">
+          <li>
+            <h3>xAI <span class="now">Now</span></h3>
+            <p><b>Software Engineering Expert</b> Creating software engineering datasets used to train, evaluate and debug large language models.</p>
+            <span class="when">May 2026 to now</span>
+          </li>
+          <li>
+            <h3>Infosys Springboard</h3>
+            <p><b>Software Engineering Intern</b> Built FraudGuard, a fraud detection demo with a FastAPI model service and a Next.js dashboard.</p>
+            <span class="when">Sept to Dec 2025</span>
+          </li>
+          <li>
+            <h3>Edunet Foundation</h3>
+            <p><b>Frontend Developer Intern</b> Built reusable React and Redux components for an e-learning platform.</p>
+            <span class="when">Aug to Sept 2025</span>
+          </li>
+        </ul>
+      </section>
 
+      <section aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <div class="grid">
+          <article class="card wide">
+            <div class="text">
+              <h3>agentleak</h3>
+              <p>Finds the API keys and passwords your AI coding agent saved in its logs, and redacts them. Reads Claude Code, Codex, Cursor, Copilot CLI and more.</p>
+              <p class="tech">Go, SQLite</p>
+              <p class="links">
+                <a class="btn" href="https://github.com/Mayanknishad9/agentleak/releases/latest">Download</a>
+                <a href="https://github.com/Mayanknishad9/agentleak">GitHub</a>
+              </p>
+            </div>
+            <a class="shot" href="https://github.com/Mayanknishad9/agentleak" tabindex="-1" aria-hidden="true"><img src="img/agentleak.webp" width="1280" height="852" alt=""></a>
+          </article>
+          <article class="card">
+            <a class="shot" href="https://main.d3a50vkyiccbtm.amplifyapp.com" tabindex="-1" aria-hidden="true"><img src="img/school-air-alert.webp" width="815" height="490" alt="" loading="lazy"></a>
+            <div class="text">
+              <h3>School Air Alert</h3>
+              <p>Forecasts Delhi’s air for the next school day and tells principals what to move indoors, in Hindi or English.</p>
+              <p class="tech">Python, LightGBM, AWS Lambda</p>
+              <p class="links">
+                <a class="btn" href="https://main.d3a50vkyiccbtm.amplifyapp.com">Open the site</a>
+                <a href="https://github.com/Mayanknishad9/school-air-alert">GitHub</a>
+              </p>
+            </div>
+          </article>
+          <article class="card">
+            <a class="shot" href="https://github.com/Mayanknishad9/AirCast" tabindex="-1" aria-hidden="true"><img src="img/aircast.webp" width="900" height="529" alt="" loading="lazy"></a>
+            <div class="text">
+              <h3>AirCast</h3>
+              <p>Predicts PM2.5 for the next 72 hours in 7 Indian cities. Its best model had 21% lower error than a persistence baseline.</p>
+              <p class="tech">PyTorch, FastAPI, Streamlit</p>
+              <p class="links">
+                <a class="btn" href="https://github.com/Mayanknishad9/AirCast">See the results</a>
+              </p>
+            </div>
+          </article>
+        </div>
+        <ul class="rows more">
+          <li><h3><a href="https://github.com/Mayanknishad9/reclaimdev">reclaimdev</a></h3><p>Finds and frees the disk space developer tools use, from package caches to WSL and Docker disks.</p><span class="when">Go</span></li>
+          <li><h3><a href="https://github.com/Mayanknishad9/merge-ready">merge-ready</a></h3><p>Agent skills for open source contributors: find a free issue, check the change, open the pull request.</p><span class="when">Agent skills</span></li>
+          <li><h3><a href="https://github.com/Mayanknishad9/Hospitality-Management-System">Hotel reservations</a></h3><p>A desktop app for hotel bookings, backed by a MySQL database.</p><span class="when">Java, Swing</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="oss">
+        <div class="head">
+          <h2 id="oss"><span id="pr-count">8</span> merged open source pull requests</h2>
+          <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMayanknishad9+-user%3AMayanknishad9&amp;type=pullrequests">See all on GitHub</a>
+        </div>
+        <ul class="prs" id="prs">
+          <li><a href="https://github.com/meshery-extensions/meshery-mcp-server/pull/146"><b>meshery-mcp-server</b><span>Trim whitespace around MESHERY_SERVER_URL</span><time datetime="2026-12-22">Dec 2026</time></a></li>
+          <li><a href="https://github.com/cloudflare/cloudflare-docs/pull/36632"><b>cloudflare-docs</b><span>Fix links to removed workers-sdk and workers-rs templates</span><time datetime="2026-12-21">Dec 2026</time></a></li>
+          <li><a href="https://github.com/meshery-extensions/kanvas-snapshot/pull/191"><b>kanvas-snapshot</b><span>Accept array or object import responses in upload scripts</span><time datetime="2026-12-20">Dec 2026</time></a></li>
+          <li><a href="https://github.com/meshery/meshery/pull/26083"><b>meshery</b><span>Preserve flag casing in validation errors and update e2e tests</span><time datetime="2026-12-19">Dec 2026</time></a></li>
+          <li><a href="https://github.com/keploy/keploy/pull/3369"><b>keploy</b><span>Prevent resource leaks and fix identifier spelling</span><time datetime="2025-12-15">Dec 2025</time></a></li>
+        </ul>
+      </section>
+
+      <section class="two">
+        <div>
+          <h2>Education</h2>
+          <h3>Manipal University Jaipur</h3>
+          <p>B.Tech in Computer Science and Engineering (Data Science), 2024 to 2028</p>
+        </div>
+        <div>
+          <h2>Awards and certificates</h2>
+          <h3>FinShield 2025, IIT Hyderabad</h3>
+          <p>Top 36 of more than 3,000 teams</p>
+          <h3>AiroThon 2025</h3>
+          <p>Top 10</p>
+          <h3>IBM, on Coursera</h3>
+          <p>Full Stack Software Developer and Data Analyst</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="agent" hidden>
+      <div class="head">
+        <h2>Plain-text profile</h2>
+        <button type="button" class="btn" id="copy">Copy text</button>
+      </div>
+      <pre id="llms" tabindex="0">Loading…</pre>
+      <p>Also at <a href="llms.txt">/llms.txt</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a>
+    <span>© 2026 Mayank Nishad</span>
+  </footer>
+</div>
+<script src="script.js"></script>
+</body>
 </html>
-
-
-
