@@ -1,6 +1,6 @@
 # Mayank Nishad - Personal Portfolio
 
-**[Open the site](https://portfolio-red-rho-87.vercel.app)**
+**[Open the site](https://mayanknishad.me)**
 
 My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small game, Lucknow Run, that travels from Charbagh to LuLu Mall, a second game, [MUJ Rush](java/muj/), a one-minute sprint across my real campus in 3D, and a parrot that falls over when you touch it.
 
