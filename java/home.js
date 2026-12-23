@@ -94,28 +94,32 @@ $$('.job').forEach(j => j.onpointermove = e => {
   j.style.setProperty('--x', e.clientX - r.left + 'px'); j.style.setProperty('--y', e.clientY - r.top + 'px')
 })
 
-/* Contribution graph, from contributions.json (public repositories only). */
-fetch('contributions.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(({ to, days }) => {
-  const DAY = 864e5, end = Date.parse(to), start = end - 364 * DAY - new Date(end - 364 * DAY).getUTCDay() * DAY
-  const cells = [], months = []
-  let total = 0, month = -1
-  for (let t = start, i = 0; t <= end; t += DAY, i++) {
-    const d = new Date(t), key = d.toISOString().slice(0, 10), n = days[key] || 0, cell = document.createElement('i')
-    total += n
-    if (n) cell.className = 'l' + (n < 4 ? 1 : n < 10 ? 2 : n < 25 ? 3 : 4)
-    cell.title = `${n} contribution${n === 1 ? '' : 's'} on ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`
-    cells.push(cell)
-    if (i % 7 === 0 && d.getUTCMonth() !== month) {
-      if (month >= 0) { const m = document.createElement('span'); m.textContent = d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 3); m.style.left = i / 7 * 15 + 'px'; months.push(m) }
-      month = d.getUTCMonth()
-    }
-  }
+/* Contribution graph: the same numbers as the GitHub profile. contributions.json is a saved copy for when the live one fails. */
+const load = url => fetch(url, { signal: AbortSignal.timeout(6000) }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+load('https://github-contributions-api.jogruber.de/v4/Mayanknishad9?y=last').catch(() => load('contributions.json')).then(({ contributions }) => {
+  const when = (date, opts) => new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', ...opts })
+  const days = contributions, lead = new Date(days[0].date).getUTCDay(), months = []
+  const cells = days.map(({ date, count, level }) => {
+    const cell = document.createElement('i')
+    if (level) cell.className = 'l' + level
+    cell.title = `${count} contribution${count === 1 ? '' : 's'} on ${when(date, { day: 'numeric', month: 'long', year: 'numeric' })}`
+    return cell
+  })
+  cells[0].style.gridRowStart = lead + 1
+  let total = 0, month = days[0].date.slice(0, 7)
+  days.forEach(({ date, count }, i) => {
+    total += count
+    if ((lead + i) % 7 || date.slice(0, 7) === month) return
+    month = date.slice(0, 7)
+    const m = document.createElement('span')
+    m.textContent = when(date, { month: 'short' }).slice(0, 3); m.style.left = (lead + i) / 7 * 15 + 'px'; months.push(m)
+  })
   $('#days').replaceChildren(...cells); $('#months').replaceChildren(...months)
-  $('#days').setAttribute('aria-label', `${total} contributions in public repositories in the year to ${to}`)
-  $('#range').textContent = 'in the year to ' + new Date(end).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-  const box = $('.scroll'); box.scrollLeft = box.scrollWidth
-  $('#count').textContent = total
-  if (MOTION) Motion.inView('.graph', () => { Motion.animate(0, total, { duration: 1.1, ease: 'easeOut', onUpdate: v => { $('#count').textContent = Math.round(v) } }) })
+  $('#days').setAttribute('aria-label', `${total} contributions on GitHub in the last year`)
+  const box = $('.scroll'), show = v => { $('#count').textContent = Math.round(v).toLocaleString('en-US') }
+  box.scrollLeft = box.scrollWidth
+  show(total)
+  if (MOTION) Motion.inView('.graph', () => { Motion.animate(0, total, { duration: 1.1, ease: 'easeOut', onUpdate: show }) })
 }).catch(() => { $('.scroll').hidden = true })
 
 /* Keep the pull request count fresh. On any failure the number in the HTML stays. */

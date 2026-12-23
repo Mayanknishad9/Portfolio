@@ -10,7 +10,7 @@ The layout is based on [Ritu Patil’s site](https://ritupatil.me). The code and
 
 ## Tech
 
-Plain HTML, CSS and JavaScript. No build step. [Motion](https://motion.dev) runs the animations and is included as `motion.js`. The contribution graph counts public repositories only and is read from `contributions.json`, which is updated by hand.
+Plain HTML, CSS and JavaScript. No build step. [Motion](https://motion.dev) runs the animations and is included as `motion.js`. The contribution graph is loaded from [github-contributions-api](https://github.com/grubersjoe/github-contributions-api), with `contributions.json` as a saved copy if that fails.
 
 ## Run locally
 
