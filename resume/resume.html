@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mayank Nishad - Resume</title>
+<!-- Print to PDF from Chrome (A4, no headers) and save as java/Mayank_Nishad_Resume.pdf -->
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(../java/schibsted-grotesk.woff2); font-weight: 400 700 }
+@page { size: A4; margin: 11mm 14mm }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font: 400 9.4pt/1.36 "Schibsted Grotesk", Arial, sans-serif; color: #18181b }
+a { color: inherit; text-decoration: none }
+h1 { font-size: 22pt; line-height: 1.1 }
+.links { margin-top: 3pt; font-size: 8.8pt; white-space: nowrap; color: #44444c }
+.links a, .r a { text-decoration: underline; text-underline-offset: 2px }
+.sum { margin-top: 7pt }
+h2 { font-size: 11.5pt; margin-top: 9.5pt; padding-bottom: 2pt; border-bottom: 1px solid #c9c9cf }
+.r { display: flex; justify-content: space-between; gap: 12pt; margin-top: 5pt }
+.r span, .r a { color: #44444c; white-space: nowrap }
+h3 { font-size: 9.8pt; font-weight: 600 }
+h3 i { font-style: normal; font-weight: 400; color: #44444c }
+ul { padding-left: 12pt }
+.skills p { margin-top: 3pt }
+b { font-weight: 600 }
+</style>
+</head>
+<body>
+<h1>Mayank Nishad</h1>
+<p class="links">Lucknow, India · <a href="https://mayanknishad.me">mayanknishad.me</a> · <a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a> · <a href="https://github.com/Mayanknishad9">github.com/Mayanknishad9</a> · <a href="https://linkedin.com/in/mayanknishad">linkedin.com/in/mayanknishad</a></p>
+<p class="sum">Data Science student who builds open source developer tools in Go and machine learning products in Python. Contributor to Meshery, Cloudflare docs, Layer5 docs and Keploy, with 8 merged pull requests.</p>
+
+<h2>Experience</h2>
+<div class="r"><h3>Software Engineering Expert, xAI (SpacexAI)</h3><span>May 2026 to present</span></div>
+<ul><li>Create software engineering datasets used to train, evaluate and debug large language models.</li><li>Hired in second year after technical rounds on coding, system design and production pipelines.</li></ul>
+<div class="r"><h3>Technical Specialist (part-time), Matiyari Technology</h3><span>Mar 2025 to present</span></div>
+<ul><li>Lead R&amp;D and pilot planning for KAAI, a microalgae air purifier. Drafted the incubation proposal.</li></ul>
+<div class="r"><h3>Software Engineering Intern, Infosys Springboard</h3><span>Sept 2025 to Dec 2025</span></div>
+<ul><li>Built FraudGuard, a fraud detection proof of concept with a FastAPI model service and a Next.js dashboard.</li><li>Engineered 8 behavioural transaction features. The Random Forest model reached 92% precision and 0.94 AUC.</li></ul>
+<div class="r"><h3>Frontend Developer Intern, Edunet Foundation</h3><span>Aug 2025 to Sept 2025</span></div>
+<ul><li>Built reusable React and Redux components for an e-learning platform, connected to Node.js REST APIs.</li></ul>
+<div class="r"><h3>Networking Intern, Cisco Networking Academy</h3><span>May 2025 to July 2025</span></div>
+<ul><li>Simulated enterprise networks with OSPF and VLANs, and optimised subnet configurations.</li></ul>
+
+<h2>Projects</h2>
+<div class="r"><h3>agentleak <i>| Go, SQLite</i></h3><a href="https://github.com/Mayanknishad9/agentleak">github.com/Mayanknishad9/agentleak</a></div>
+<ul><li>Finds API keys and passwords that AI coding agents save in their local logs, and redacts them in place.</li><li>Scans Claude Code, Codex, Cursor, Copilot CLI and Gemini CLI. Runs on Windows, macOS and Linux.</li></ul>
+<div class="r"><h3>School Air Alert <i>| Python, LightGBM, AWS Lambda, SAM</i></h3><a href="https://main.d3a50vkyiccbtm.amplifyapp.com">Live site</a></div>
+<ul><li>Tells Delhi principals, in Hindi or English, what to move indoors the next school day. Solo AWS hackathon entry.</li><li>Flagged 88% of Very Poor or Severe school days a day ahead (CAMS forecast: 30%), with 86% precision.</li></ul>
+<div class="r"><h3>AirCast <i>| PyTorch, FastAPI, Streamlit, Docker</i></h3><a href="https://github.com/Mayanknishad9/AirCast">github.com/Mayanknishad9/AirCast</a></div>
+<ul><li>Forecasts PM2.5 for the next 72 hours in 7 Indian cities, trained on 287,000 hourly records.</li><li>Compared LSTM, GRU and PatchTST on a held-out year. The GRU cut 72-hour RMSE by 21% against persistence.</li></ul>
+<div class="r"><h3>reclaimdev <i>| Go</i></h3><a href="https://github.com/Mayanknishad9/reclaimdev">github.com/Mayanknishad9/reclaimdev</a></div>
+<ul><li>Finds and frees the disk space developer tools use, from package caches to WSL and Docker disks.</li></ul>
+
+<h2>Open source</h2>
+<ul style="margin-top:5pt"><li><b>Meshery:</b> kept flag casing in <a href="https://github.com/meshery/meshery/pull/26083">mesheryctl validation errors</a>, and fixed the <a href="https://github.com/meshery-extensions/kanvas-snapshot/pull/191">Kanvas snapshot action</a> and <a href="https://github.com/meshery-extensions/meshery-mcp-server/pull/146">MCP server</a>.</li><li><b>Keploy:</b> fixed <a href="https://github.com/keploy/keploy/pull/3369">resource leaks</a> in the Go API testing platform.</li><li><b>Cloudflare and Layer5 docs:</b> repaired broken links and updated a product guide.</li></ul>
+
+<h2>Skills</h2>
+<div class="skills"><p><b>Languages:</b> Go, Python, TypeScript, JavaScript, Java, C++, SQL</p><p><b>Machine learning:</b> PyTorch, scikit-learn, LightGBM, ONNX, model evaluation</p><p><b>Web and cloud:</b> React, Next.js, FastAPI, Node.js, Docker, AWS (Lambda, S3, SNS, API Gateway), CI/CD, Linux</p></div>
+
+<h2>Education and awards</h2>
+<div class="r"><h3>Manipal University Jaipur <i>| B.Tech CSE (Data Science), GPA 8.8 / 10</i></h3><span>2024 to 2028</span></div>
+<ul style="margin-top:3pt"><li>FinShield 2025, IIT Hyderabad: top 36 of more than 3,000 teams. AiroThon 2025: top 10.</li><li>IBM Full Stack Software Developer and IBM Data Analyst certificates (Coursera, 2025).</li></ul>
+</body>
+</html>

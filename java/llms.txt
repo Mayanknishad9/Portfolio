@@ -16,14 +16,14 @@
 - AirCast: 72-hour PM2.5 forecasts for 7 Indian cities. PyTorch, FastAPI, Streamlit. https://github.com/Mayanknishad9/AirCast
 - reclaimdev: finds and frees the disk space developer tools use. Go. https://github.com/Mayanknishad9/reclaimdev
 - merge-ready: agent skills for open source contributors. https://github.com/Mayanknishad9/merge-ready
-- Hotel reservations: a desktop app for hotel bookings. Java, Swing, MySQL. https://github.com/Mayanknishad9/Hospitality-Management-System
+- FraudGuard: scores bank transactions for fraud, with a dashboard; the demo runs on sample data. Python, scikit-learn, FastAPI, Next.js. https://v0-bfsi-transaction-intelligence.vercel.app https://github.com/Mayanknishad9/Infosys
 
 ## Open source
 Merged pull requests in Meshery, Cloudflare docs, Layer5 docs and Keploy.
 https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMayanknishad9+-user%3AMayanknishad9&type=pullrequests
 
 ## Education
-- Manipal University Jaipur, B.Tech in Computer Science and Engineering (Data Science), 2024 to 2028
+- Manipal University Jaipur, B.Tech in Computer Science and Engineering (Data Science), 2024 to 2028, GPA 8.8 / 10
 
 ## Awards and certificates
 - FinShield 2025, IIT Hyderabad: top 36 of more than 3,000 teams
@@ -37,4 +37,5 @@ Python, TypeScript, JavaScript, Go, Java, C++, SQL, React, Next.js, FastAPI, Nod
 - GitHub: https://github.com/Mayanknishad9
 - LinkedIn: https://linkedin.com/in/mayanknishad
 - Dev.to: https://dev.to/mayanknishad9
+- Resume: https://mayanknishad.me/Mayank_Nishad_Resume.pdf
 - Email: mayankn051@gmail.com

@@ -156,6 +156,15 @@ a.job:hover, .box:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(-
 .all { grid-column: 1 / -1; justify-self: center; margin: 24px 0 26px; padding: 0 23px; height: 44px; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 22px; font-size: 15.500px; font-weight: 600; transition: background .2s }
 .all:hover { background: var(--hover) }
 
+/* Education, awards and skills */
+#human > .about { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 0 }
+.about .box { padding: 26px 24px 24px }
+.about h2 + h3 { margin-top: 14px }
+.about h3 { margin-top: 16px }
+.about h2:not(:first-child) { margin-top: 30px }
+.about p { margin-top: 3px; color: var(--soft); line-height: 19px }
+.about .go { padding-top: 20px }
+
 .orchard { position: relative; margin-top: 26px; border-radius: 20px; overflow: hidden; aspect-ratio: 832 / 240 }
 .orchard canvas, .orchard svg { position: absolute; inset: 0; width: 100%; height: 100% }
 .orchard text { font: 74px "Caveat Brush", cursive; fill: #fffdf2; letter-spacing: 3px }
@@ -221,7 +230,7 @@ dialog form button:hover { background: var(--hover) }
   .tape canvas { width: 48px; height: 33px }
   .bio { margin: 20px 12px 0 }
   .social { margin: 16px 7px 0 }
-  .jobs, #human > .work { grid-template-columns: 1fr }
+  .jobs, #human > .work, #human > .about { grid-template-columns: 1fr }
   .jobs { gap: 16px }
   .job { height: 86px; padding: 0 16px }
   .job img, .mono { width: 50px; height: 50px }
