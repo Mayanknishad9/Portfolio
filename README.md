@@ -2,7 +2,7 @@
 
 **[Open the site](https://portfolio-red-rho-87.vercel.app)**
 
-My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer and a small game, Mango Run.
+My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small game, Mango Run, and a parrot that falls over when you touch it.
 
 The layout is based on [Ritu Patil’s site](https://ritupatil.me). The code and pixel art here are my own.
 

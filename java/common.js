@@ -9,15 +9,16 @@ function sprite(c, rows, ink, x = 0, y = 0) {
 
 /* Sound. Everything is made here with Web Audio, so there are no audio files. */
 let audio, muted = store.get('sound') === 'off'
-function note(freq, at = 0, length = .12, volume = .05, type = 'square') {
+function note(freq, at = 0, length = .12, volume = .05, type = 'square', to = freq) {
   audio ??= new AudioContext()
   if (audio.state === 'suspended') audio.resume()
   const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at
-  o.type = type; o.frequency.value = freq
+  o.type = type; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(to, t + length)
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(volume, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + length)
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + length)
 }
-const beep = (...a) => { if (!muted) note(...a) }
+// Browsers block sound until the first click or key, so sounds before that are dropped, not queued.
+const beep = (...a) => { if (!muted && navigator.userActivation?.hasBeenActive !== false) note(...a) }
 
 /* A few petals fly out of every click on a control. */
 addEventListener('click', e => {
@@ -63,30 +64,86 @@ function grow() {
 }
 grow(); addEventListener('resize', grow)
 
-/* A parrot that flies around the page and keeps away from the pointer. */
+/* A parrot that flies around the page. Touch it and it drops, lies dizzy for two seconds, then gets up and flies off. */
 if (!calm) {
-  const ink = { g: '#4caf3a', d: '#2f7d2a', l: '#86d95e', r: '#e23b2e', k: '#1a1a1a', b: '#e889a5', w: '#fff' }
+  const ink = { g: '#4caf3a', d: '#2f7d2a', l: '#86d95e', r: '#e23b2e', k: '#1a1a1a', b: '#e889a5', w: '#fff', y: '#ffd23f' }
   const body = ['...........ggg.', '..........ggggg', '..........gwkgr', '.........bbgggr', '........ggggg..', '.....ddggggll..', '...ddggggglll..', '.ddd.gggglll...', 'dd.....ggl.....', '........kk.....']
+  const shut = body.map((r, i) => i === 2 ? '..........gkkgr' : r)
   const up = ['.......dd......', '......ddd......', '......dddd.....', '.......dddd....', '.......dddd....', '........ddd....'], down = ['.......dddd....', '.......dddd....', '......dddd.....', '......ddd......', '.....ddd.......']
-  const cv = Object.assign(document.createElement('canvas'), { width: 15, height: 14, className: 'parrot' }), c = cv.getContext('2d')
-  cv.setAttribute('aria-hidden', 'true'); document.body.append(cv)
-  let x = innerWidth * .7, y = 90, vx = 0, vy = 0, to = { x, y }, next = 0, px = -999, py = -999, side = 1, was
-  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY })
-  const fly = now => {
-    requestAnimationFrame(fly)
-    if (now > next) { // rest beside the text, not on it
-      const gap = (innerWidth - 832) / 2, wide = gap > 90
-      to = { x: wide ? (Math.random() < .5 ? Math.random() * (gap - 70) : innerWidth - gap + 15 + Math.random() * (gap - 70)) : 20 + Math.random() * (innerWidth - 80), y: wide ? 60 + Math.random() * (innerHeight - 260) : 60 + Math.random() * 70 }
-      next = now + 3500 + Math.random() * 3000
+  const layer = () => { const c = Object.assign(document.createElement('canvas'), { width: 15, height: 14, className: 'parrot' }); c.setAttribute('aria-hidden', 'true'); document.body.append(c); return c }
+  const cv = layer(), c = cv.getContext('2d'), halo = layer(), hc = halo.getContext('2d')
+  let x = innerWidth * .7, y = 90, vx = 0, vy = 0, to = { x, y }, next = 0, side = 1, turn = 0, spin = 0
+  let state = 'fly', since = 0, clear = true, chirps = 0, last = 0, lag = 0, look
+  // On narrow screens the parrot belongs to the banner and scrolls away with it.
+  const off = () => innerWidth < 1012 ? scrollY : 0, floor = () => innerHeight - 40 + off()
+  const go = (s, now) => { state = s; since = now; chirps = 0 }
+
+  const squawk = () => { beep(1500, 0, .13, .07, 'sawtooth', 700); beep(1150, .14, .24, .07, 'sawtooth', 260) }
+  function touch(e) {
+    const near = Math.hypot(x + 22 - e.clientX, y - off() + 21 - e.clientY) < 28
+    if (!near) clear = true
+    if (!near || state !== 'fly' || !(clear || e.type === 'pointerdown')) return
+    clear = false; go('fall', performance.now())
+    vx = Math.max(-3, Math.min(3, (x + 22 - e.clientX) * .15)); vy = -4; spin = side * 11
+    // A first tap on a phone unlocks sound only when the finger lifts.
+    if (e.type === 'pointerdown' && navigator.userActivation?.hasBeenActive === false) addEventListener('pointerup', () => setTimeout(squawk), { once: true })
+    else squawk()
+    for (let i = 0; i < 6; i++) { // loose feathers
+      const p = document.createElement('i')
+      p.className = 'petal'; p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${i % 2 ? ink.g : ink.l}`
+      document.body.append(p)
+      Motion.animate(p, { x: (i - 2.5) * 16, y: [0, -22 - i * 3, 70 + i * 9], rotate: 200 + i * 60, opacity: [1, 1, 0] }, { duration: 1.3, ease: 'easeInOut' }).then(() => p.remove())
     }
-    const dx = x + 22 - px, dy = y + 20 - py, d = Math.hypot(dx, dy)
-    if (d < 90) { vx += dx / d * .9; vy += dy / d * .9 }
-    vx = (vx + (to.x - x) * .0009) * .965; vy = (vy + (to.y - y) * .0009 + Math.sin(now / 260) * .03) * .965
+  }
+  addEventListener('pointermove', touch); addEventListener('pointerdown', touch)
+
+  function step(now) {
+    const t = now - since
+    if (state === 'fly') {
+      if (now > next) { // rest beside the text, not on it
+        const gap = (innerWidth - 832) / 2, wide = gap > 90
+        to = { x: wide ? (Math.random() < .5 ? Math.random() * (gap - 70) : innerWidth - gap + 15 + Math.random() * (gap - 70)) : 20 + Math.random() * (innerWidth - 80), y: wide ? 60 + Math.random() * (innerHeight - 260) : 60 + Math.random() * 70 }
+        next = now + 3500 + Math.random() * 3000
+      }
+      vx = (vx + (to.x - x) * .0009) * .965; vy = (vy + (to.y - y) * .0009 + Math.sin(now / 260) * .03) * .965
+      if (Math.abs(vx) > .25) side = Math.sign(vx)
+      turn *= .9
+    } else if (state === 'fall') {
+      vy += .45; turn += spin
+      if (y + vy >= floor()) {
+        y = floor()
+        beep(130, 0, .16, .16, 'triangle', 45)
+        if (vy > 5) { vy *= -.32; vx *= .6; spin *= .6 } else { vx = vy = 0; go('stun', now) }
+      }
+    } else {
+      vx = vy = 0; y = floor()
+      if (state === 'stun') { turn = 180 + Math.sin(t / 90) * Math.max(0, 8 - t / 60); if (t > 2000) go('wake', now) }
+      else if (t < 300) { turn = 180 * (1 - t / 300); y -= Math.sin(t / 300 * Math.PI) * 16 } // roll over
+      else if (t < 900) turn = Math.sin(t / 32) * 15 // shake the head clear
+      else if (t < 1700) { turn = 0; if (look !== t > 1300) { look = t > 1300; side = -side } } // look both ways
+      else if (t < 2500) y -= Math.abs(Math.sin((t - 1700) / 400 * Math.PI)) * 13 // two hops
+      else if (t < 2700) turn = side * -12 // crouch
+      else { go('fly', now); vy = -9; vx = side * 3; next = 0; look = undefined; beep(900, 0, .1, .05, 'triangle', 1500) }
+      if (state === 'wake' && t > 900 + chirps * 800 && chirps < 2) { chirps++; beep(1300, 0, .07, .04, 'triangle', 1900); beep(1500, .1, .09, .04, 'triangle', 1100) }
+    }
     x = Math.max(4, Math.min(innerWidth - 50, x + vx)); y += vy
-    if (Math.abs(vx) > .25) side = Math.sign(vx)
-    cv.style.transform = `translate(${x}px, ${y - (innerWidth < 1012 ? scrollY : 0)}px) scaleX(${side})`
-    const flap = Math.floor(now / 110) % 2
-    if (flap !== was) { was = flap; c.clearRect(0, 0, 15, 14); sprite(c, body, ink, 0, 3); sprite(c, flap ? up : down, ink, 0, flap ? 2 : 8) }
+  }
+  function fly(now) {
+    requestAnimationFrame(fly)
+    lag = Math.min(100, lag + now - last); last = now
+    for (; lag >= 1000 / 60; lag -= 1000 / 60) step(now)
+    const t = now - since, stun = state === 'stun', wake = state === 'wake', sy = y - off()
+    cv.style.transform = `translate(${x}px, ${sy}px) scaleX(${side}) rotate(${turn}deg)`
+    c.clearRect(0, 0, 15, 14)
+    sprite(c, stun || state === 'fall' || (wake && t % 700 < 120) ? shut : body, ink, 0, 3)
+    const flap = stun || (wake && (t < 300 || (t > 900 && t < 1700))) ? 0 : Math.floor(now / (wake || vy < -2 || state === 'fall' ? 55 : 110)) % 2
+    sprite(c, flap ? up : down, ink, 0, flap ? 2 : 8)
+    halo.hidden = !stun
+    if (stun) { // stars circle over the head
+      hc.clearRect(0, 0, 15, 14)
+      for (let i = 0; i < 3; i++) { const a = now / 230 + i * 2.1; sprite(hc, ['.y.', 'yyy', '.y.'], ink, Math.round(6 + Math.cos(a) * 6), Math.round(5 + Math.sin(a) * 2)) }
+      halo.style.transform = `translate(${x}px, ${sy - 26}px)`
+    }
   }
   requestAnimationFrame(fly)
 }
