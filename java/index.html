@@ -5,184 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayank Nishad | Software engineer in Lucknow, India</title>
 <meta name="description" content="Mayank Nishad builds open source developer tools and machine learning products. Data Science student at Manipal University Jaipur.">
-<meta property="og:title" content="Mayank Nishad">
-<meta property="og:description" content="Open source developer tools and machine learning products.">
+<meta property="og:title" content="Mayank Nishad | Software engineer in Lucknow, India">
+<meta property="og:description" content="Mayank Nishad builds open source developer tools and machine learning products. Data Science student at Manipal University Jaipur.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio-red-rho-87.vercel.app/">
 <meta property="og:image" content="https://portfolio-red-rho-87.vercel.app/img/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/mayank.webp" type="image/webp">
-<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
   try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch { document.documentElement.dataset.theme = 'dark' }
 </script>
+<script src="motion.js" defer></script>
+<script src="common.js" defer></script>
+<script src="home.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<div class="page">
-
-  <header>
-    <div class="banner">
-      <canvas id="sky" role="img" aria-label="Pixel drawing of the Lucknow skyline, with the sky at the current time there and a kite in the air"></canvas>
-      <div class="bar">
-        <div class="seg" role="group" aria-label="Page version">
-          <button type="button" data-view="human" aria-pressed="true">Human</button>
-          <button type="button" data-view="agent" aria-pressed="false">Agent</button>
-        </div>
-        <div class="tools">
-          <button type="button" class="chip clock" id="clock" title="Move the sky forward three hours">Lucknow</button>
-          <button type="button" class="chip" id="pause">Pause</button>
-          <button type="button" class="chip" id="theme">Theme</button>
-        </div>
-      </div>
+<a class="skip" href="#human">Skip to content</a>
+<button type="button" class="lantern" id="lantern" aria-label="Pull the lantern to switch the lights"><span class="chain"></span><canvas width="16" height="20"></canvas></button>
+<main class="page">
+  <section class="banner" id="banner" aria-label="Lucknow skyline">
+    <canvas id="sky" role="img" aria-label="Pixel drawing of Lucknow: the Bara Imambara, Rumi Darwaza and clock tower, with kites in the sky"></canvas>
+    <div class="seg" role="group" aria-label="Who is reading">
+      <button type="button" data-view="human" aria-pressed="true">Human</button>
+      <button type="button" data-view="agent" aria-pressed="false">Agent</button>
     </div>
-    <div class="id">
-      <img src="img/mayank.webp" width="112" height="112" alt="Mayank Nishad">
-      <div>
-        <h1>Mayank Nishad</h1>
-        <p>Lucknow, India. Joining micro1 as an expert.</p>
-      </div>
+    <div class="tools">
+      <button type="button" id="sound"></button>
+      <button type="button" id="theme"></button>
     </div>
-  </header>
-
-  <main id="content">
-    <div id="human">
-      <section class="intro">
-        <p class="lead">I build open source tools for developers, and models that forecast India’s air.</p>
-        <p class="links">
-          <a class="btn" href="mailto:mayankn051@gmail.com">Email me</a>
-          <a href="https://drive.google.com/file/d/1JWjXmIzjvpojk1H2zWTn0yWhzjAI_jsc/view?usp=sharing">Resume</a>
-          <a href="https://github.com/Mayanknishad9">GitHub</a>
-          <a href="https://linkedin.com/in/mayanknishad">LinkedIn</a>
-          <a href="https://dev.to/mayanknishad9">Dev.to</a>
-        </p>
-      </section>
-
-      <section aria-labelledby="work">
-        <h2 id="work">Work</h2>
-        <ul class="rows">
-          <li>
-            <h3>xAI</h3>
-            <p><b>Software Engineering Expert</b> Created software engineering datasets used to train, evaluate and debug large language models.</p>
-            <span class="when">May to Dec 2026</span>
-          </li>
-          <li>
-            <h3>Matiyari Technology <span class="now">Now</span></h3>
-            <p><b>Technical Specialist, part-time</b> Leads R&amp;D and pilot planning for KAAI, an air purifier that uses living microalgae.</p>
-            <span class="when">Mar 2025 to now</span>
-          </li>
-          <li>
-            <h3>Infosys Springboard</h3>
-            <p><b>Software Engineering Intern</b> Built FraudGuard, a fraud detection demo with a FastAPI model service and a Next.js dashboard.</p>
-            <span class="when">2025</span>
-          </li>
-          <li>
-            <h3>Edunet Foundation</h3>
-            <p><b>Frontend Developer Intern</b> Built reusable React and Redux components for an e-learning platform.</p>
-            <span class="when">Aug to Sept 2025</span>
-          </li>
-          <li>
-            <h3>Cisco Networking Academy</h3>
-            <p><b>Networking Intern</b> Simulated enterprise networks with OSPF and VLANs.</p>
-            <span class="when">May to July 2025</span>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <div class="grid">
-          <article class="card wide">
-            <div class="text">
-              <h3>agentleak</h3>
-              <p>Finds the API keys and passwords your AI coding agent saved in its logs, and redacts them. Reads Claude Code, Codex, Cursor, Copilot CLI and more.</p>
-              <p class="tech">Go, SQLite</p>
-              <p class="links">
-                <a class="btn" href="https://github.com/Mayanknishad9/agentleak/releases/latest">Download</a>
-                <a href="https://github.com/Mayanknishad9/agentleak">GitHub</a>
-              </p>
-            </div>
-            <a class="shot" href="https://github.com/Mayanknishad9/agentleak" tabindex="-1" aria-hidden="true"><img src="img/agentleak.webp" width="1280" height="852" alt=""></a>
-          </article>
-          <article class="card">
-            <a class="shot" href="https://main.d3a50vkyiccbtm.amplifyapp.com" tabindex="-1" aria-hidden="true"><img src="img/school-air-alert.webp" width="815" height="490" alt="" loading="lazy"></a>
-            <div class="text">
-              <h3>School Air Alert</h3>
-              <p>Forecasts Delhi’s air for the next school day and tells principals what to move indoors, in Hindi or English.</p>
-              <p class="tech">Python, LightGBM, AWS Lambda</p>
-              <p class="links">
-                <a class="btn" href="https://main.d3a50vkyiccbtm.amplifyapp.com">Open the site</a>
-                <a href="https://github.com/Mayanknishad9/school-air-alert">GitHub</a>
-              </p>
-            </div>
-          </article>
-          <article class="card">
-            <a class="shot" href="https://github.com/Mayanknishad9/AirCast" tabindex="-1" aria-hidden="true"><img src="img/aircast.webp" width="900" height="529" alt="" loading="lazy"></a>
-            <div class="text">
-              <h3>AirCast</h3>
-              <p>Predicts PM2.5 for the next 72 hours in 7 Indian cities. Its best model had 21% lower error than a persistence baseline.</p>
-              <p class="tech">PyTorch, FastAPI, Streamlit</p>
-              <p class="links">
-                <a class="btn" href="https://github.com/Mayanknishad9/AirCast">See the results</a>
-              </p>
-            </div>
-          </article>
-        </div>
-        <ul class="rows more">
-          <li><h3><a href="https://github.com/Mayanknishad9/reclaimdev">reclaimdev</a></h3><p>Finds and frees the disk space developer tools use, from package caches to WSL and Docker disks.</p><span class="when">Go</span></li>
-          <li><h3><a href="https://github.com/Mayanknishad9/merge-ready">merge-ready</a></h3><p>Agent skills for open source contributors: find a free issue, check the change, open the pull request.</p><span class="when">Agent skills</span></li>
-          <li><h3><a href="https://github.com/Mayanknishad9/Hospitality-Management-System">Hotel reservations</a></h3><p>A desktop app for hotel bookings, backed by a MySQL database.</p><span class="when">Java, Swing</span></li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="oss">
-        <div class="head">
-          <h2 id="oss"><span id="pr-count">8</span> merged open source pull requests</h2>
-          <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMayanknishad9+-user%3AMayanknishad9&amp;type=pullrequests">See all on GitHub</a>
-        </div>
-        <ul class="prs" id="prs">
-          <li><a href="https://github.com/meshery-extensions/meshery-mcp-server/pull/146"><b>meshery-mcp-server</b><span>Trim whitespace around MESHERY_SERVER_URL</span><time datetime="2026-12-22">Dec 2026</time></a></li>
-          <li><a href="https://github.com/cloudflare/cloudflare-docs/pull/36632"><b>cloudflare-docs</b><span>Fix links to removed workers-sdk and workers-rs templates</span><time datetime="2026-12-21">Dec 2026</time></a></li>
-          <li><a href="https://github.com/meshery-extensions/kanvas-snapshot/pull/191"><b>kanvas-snapshot</b><span>Accept array or object import responses in upload scripts</span><time datetime="2026-12-20">Dec 2026</time></a></li>
-          <li><a href="https://github.com/meshery/meshery/pull/26083"><b>meshery</b><span>Preserve flag casing in validation errors and update e2e tests</span><time datetime="2026-12-19">Dec 2026</time></a></li>
-          <li><a href="https://github.com/keploy/keploy/pull/3369"><b>keploy</b><span>Prevent resource leaks and fix identifier spelling</span><time datetime="2025-12-15">Dec 2025</time></a></li>
-        </ul>
-      </section>
-
-      <section class="two">
-        <div>
-          <h2>Education</h2>
-          <h3>Manipal University Jaipur</h3>
-          <p>B.Tech in Computer Science and Engineering (Data Science), 2024 to 2028</p>
-        </div>
-        <div>
-          <h2>Awards and certificates</h2>
-          <h3>FinShield 2025, IIT Hyderabad</h3>
-          <p>Top 36 of more than 3,000 teams</p>
-          <h3>AiroThon 2025</h3>
-          <p>Top 10</p>
-          <h3>IBM, on Coursera</h3>
-          <p>Full Stack Software Developer and Data Analyst</p>
-        </div>
-      </section>
+    <div class="dots" role="group" aria-label="Time of day"></div>
+    <button type="button" class="play" id="play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l8 5-8 5z"/></svg>Play Mango Run</button>
+    <div class="hud" id="hud" hidden>
+      <p class="score" id="score">00000  HI 00000</p>
+      <div id="card"><b>MANGO RUN</b><span id="tip">Jump the crates, catch the mangoes</span><span id="start">Press space or tap to start</span></div>
+      <button type="button" id="quit" aria-label="Close the game">×</button>
     </div>
+  </section>
 
-    <div id="agent" hidden>
-      <div class="head">
-        <h2>Plain-text profile</h2>
-        <button type="button" class="btn" id="copy">Copy text</button>
-      </div>
-      <pre id="llms" tabindex="0">Loading…</pre>
-      <p>Also at <a href="llms.txt">/llms.txt</a>.</p>
+  <section class="profile">
+    <img class="me" src="img/mayank.webp" width="96" height="96" alt="">
+    <div><h1>Mayank Nishad</h1><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 0-8 8c0 5.700 8 14 8 14s8-8.300 8-14a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>Lucknow, India</p></div>
+    <button type="button" class="tape" id="tape" aria-label="Play a tune" aria-pressed="false"><canvas width="22" height="15"></canvas></button>
+  </section>
+
+  <div id="human">
+    <p class="bio" id="bio">I build open source tools for developers, and models that forecast India’s air.</p>
+    <ul class="social">
+      <li><a href="https://github.com/Mayanknishad9" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="https://linkedin.com/in/mayanknishad" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+      <li><a href="https://dev.to/mayanknishad9" aria-label="Dev.to" title="Dev.to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/></svg></a></li>
+      <li><a href="https://drive.google.com/file/d/1JWjXmIzjvpojk1H2zWTn0yWhzjAI_jsc/view?usp=sharing" aria-label="Resume" title="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 1h8l6 6v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm7 1.8V8h5.2L13 2.8ZM8 12v1.8h8V12H8Zm0 4.2V18h5.500v-1.800H8Z"/></svg></a></li>
+    </ul>
+
+    <section aria-labelledby="work">
+      <h2 id="work">Work</h2>
+      <ul class="jobs">
+        <li><a class="job" href="https://www.micro1.ai"><img src="img/micro1.webp" width="42" height="42" alt=""><div><h3>micro1</h3><p>Expert <span class="now">Joining</span></p></div></a></li>
+        <li><div class="job"><span class="mono matiyari" aria-hidden="true">M</span><div><h3>Matiyari Technology</h3><p>Technical Specialist <span class="now">Now</span></p></div></div></li>
+        <li><a class="job" href="https://x.ai"><img src="img/xai.webp" width="42" height="42" alt=""><div><h3>xAI</h3><p>Software Engineering Expert</p></div></a></li>
+        <li><a class="job" href="https://infyspringboard.onwingspan.com"><img src="img/infosys.webp" width="42" height="42" alt=""><div><h3>Infosys Springboard</h3><p>Software Engineering Intern</p></div></a></li>
+        <li><div class="job"><span class="mono edunet" aria-hidden="true">E</span><div><h3>Edunet Foundation</h3><p>Frontend Developer Intern</p></div></div></li>
+        <li><a class="job" href="https://www.netacad.com"><img src="img/cisco.webp" width="42" height="42" alt=""><div><h3>Cisco NetAcad</h3><p>Networking Intern</p></div></a></li>
+      </ul>
+    </section>
+
+    <section class="box graph" aria-labelledby="total">
+      <header>
+        <div><h3 id="total"><span id="count">210</span> public contributions</h3><p id="range">in the last year</p></div>
+        <a href="https://github.com/Mayanknishad9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub ↗</a>
+      </header>
+      <div class="scroll" tabindex="0" role="group" aria-label="Contribution graph"><div id="months"></div><div id="days" role="img"></div></div>
+      <a class="merged" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMayanknishad9+-user%3AMayanknishad9&amp;type=pullrequests"><b><span id="pr-count">8</span> pull requests merged</b> into Meshery, Cloudflare, Layer5 and Keploy ↗</a>
+    </section>
+
+    <section class="work" aria-label="Projects">
+      <article class="box wide">
+        <div class="text">
+          <h2>agentleak</h2>
+          <p>Finds the API keys and passwords <br>your AI coding agent saved in its logs.</p>
+          <p class="go"><a class="btn" href="https://github.com/Mayanknishad9/agentleak/releases/latest">Download</a><a href="https://github.com/Mayanknishad9/agentleak">GitHub ↗</a></p>
+        </div>
+        <a class="shot" href="https://github.com/Mayanknishad9/agentleak" tabindex="-1" aria-hidden="true"><img src="img/agentleak.webp" width="1280" height="852" alt=""></a>
+      </article>
+      <article class="box">
+        <a class="shot" href="https://main.d3a50vkyiccbtm.amplifyapp.com" tabindex="-1" aria-hidden="true"><img src="img/school-air-alert.webp" width="815" height="490" alt="" loading="lazy"></a>
+        <div class="text">
+          <h2>School Air Alert</h2>
+          <p>Forecasts Delhi’s air for the next school day <br>and tells principals what to move indoors.</p>
+          <p class="go"><a class="btn" href="https://main.d3a50vkyiccbtm.amplifyapp.com">Open the site</a><a href="https://github.com/Mayanknishad9/school-air-alert">GitHub ↗</a></p>
+        </div>
+      </article>
+      <article class="box">
+        <a class="shot" href="https://github.com/Mayanknishad9/AirCast" tabindex="-1" aria-hidden="true"><img src="img/aircast.webp" width="900" height="529" alt="" loading="lazy"></a>
+        <div class="text">
+          <h2>AirCast</h2>
+          <p>Predicts PM2.5 for the next 72 hours <br>in 7 Indian cities.</p>
+          <p class="go"><a class="btn" href="https://github.com/Mayanknishad9/AirCast">See the results</a></p>
+        </div>
+      </article>
+      <a class="all" href="projects.html">All projects →</a>
+    </section>
+
+    <div class="orchard" role="img" aria-label="Pixel drawing of a mango orchard by a river at sunset, with the words Made in Lucknow">
+      <canvas id="orchard"></canvas>
+      <svg viewBox="0 0 830 240" aria-hidden="true"><path id="arc" d="M150 168Q415 92 680 168" fill="none"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Made in Lucknow</textPath></text></svg>
     </div>
-  </main>
+  </div>
+
+  <div id="agent" class="box" hidden>
+    <header><h2>Plain-text profile</h2><button type="button" class="btn" id="copy">Copy text</button></header>
+    <pre id="llms" tabindex="0">Loading…</pre>
+    <p>Also at <a href="llms.txt">/llms.txt</a></p>
+  </div>
 
   <footer>
-    <a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a>
-    <span>© 2026 Mayank Nishad</span>
+    <div class="contact">
+      <p><a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a> <button type="button" id="copy-email" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2V8a2 2 0 0 0-2-2H6V4a2 2 0 0 1 2-2ZM4 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"/></svg></button></p>
+      <p>© 2026 Mayank Nishad</p>
+    </div>
+    <canvas id="field" aria-hidden="true"></canvas>
   </footer>
-</div>
-<script src="script.js"></script>
+</main>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Mayank Nishad</title>
+<meta name="description" content="Developer tools, air quality models and apps by Mayank Nishad.">
+<meta property="og:title" content="Projects | Mayank Nishad">
+<meta property="og:description" content="Developer tools, air quality models and apps by Mayank Nishad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-red-rho-87.vercel.app/projects.html">
+<meta property="og:image" content="https://portfolio-red-rho-87.vercel.app/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/mayank.webp" type="image/webp">
+<link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch { document.documentElement.dataset.theme = 'dark' }
+</script>
+<script src="motion.js" defer></script>
+<script src="common.js" defer></script>
+<script src="projects.js" defer></script>
+</head>
+<body>
+<main class="page projects">
+  <a class="back" href="./">← Home</a>
+  <h1>What I’ve built.</h1>
+  <p class="sub">Three tools for developers, two air quality models and a hotel booking app. Open a trunk to see what’s inside.</p>
+  <h2><i aria-hidden="true"></i>Top Projects</h2>
+  <ul class="trunks">
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>agentleak</button>
+      <dialog aria-label="agentleak"><h2>agentleak</h2><p>Finds the API keys and passwords your AI coding agent saved in its logs, and redacts them. Reads Claude Code, Codex, Cursor, Copilot CLI and more.</p><p class="tech">Go, SQLite</p><p class="go"><a class=btn href="https://github.com/Mayanknishad9/agentleak/releases/latest">Download</a><a href="https://github.com/Mayanknishad9/agentleak">GitHub ↗</a></p><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>School Air Alert</button>
+      <dialog aria-label="School Air Alert"><h2>School Air Alert</h2><p>Forecasts Delhi’s air for the next school day and tells principals what to move indoors, in Hindi or English.</p><p class="tech">Python, LightGBM, AWS Lambda</p><p class="go"><a class=btn href="https://main.d3a50vkyiccbtm.amplifyapp.com">Open the site</a><a href="https://github.com/Mayanknishad9/school-air-alert">GitHub ↗</a></p><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>AirCast</button>
+      <dialog aria-label="AirCast"><h2>AirCast</h2><p>Predicts PM2.5 for the next 72 hours in 7 Indian cities. Its best model had 21% lower error than a persistence baseline.</p><p class="tech">PyTorch, FastAPI, Streamlit</p><p class="go"><a class=btn href="https://github.com/Mayanknishad9/AirCast">See the results</a></p><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>reclaimdev</button>
+      <dialog aria-label="reclaimdev"><h2>reclaimdev</h2><p>Finds and frees the disk space developer tools use, from package caches to WSL and Docker disks.</p><p class="tech">Go</p><p class="go"><a class=btn href="https://github.com/Mayanknishad9/reclaimdev">View on GitHub</a></p><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>merge-ready</button>
+      <dialog aria-label="merge-ready"><h2>merge-ready</h2><p>Agent skills for open source contributors: find a free issue, check the change, open the pull request.</p><p class="tech">Agent skills</p><p class="go"><a class=btn href="https://github.com/Mayanknishad9/merge-ready">View on GitHub</a></p><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>Hotel reservations</button>
+      <dialog aria-label="Hotel reservations"><h2>Hotel reservations</h2><p>A desktop app for hotel bookings, backed by a MySQL database.</p><p class="tech">Java, Swing, MySQL</p><p class="go"><a class=btn href="https://github.com/Mayanknishad9/Hospitality-Management-System">View on GitHub</a></p><form method="dialog"><button aria-label="Close">×</button></form></dialog>
+    </li>
+  </ul>
+  <footer>
+    <div class="contact">
+      <p><a href="mailto:mayankn051@gmail.com">mayankn051@gmail.com</a> <button type="button" id="copy-email" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2V8a2 2 0 0 0-2-2H6V4a2 2 0 0 1 2-2ZM4 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"/></svg></button></p>
+      <p>© 2026 Mayank Nishad</p>
+    </div>
+    <canvas id="field" aria-hidden="true"></canvas>
+  </footer>
+</main>
+</body>
+</html>

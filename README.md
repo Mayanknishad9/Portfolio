@@ -2,13 +2,15 @@
 
 **[Open the site](https://portfolio-red-rho-87.vercel.app)**
 
-My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer.
+My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer and a small game, Mango Run.
+
+The layout is based on [Ritu Patil’s site](https://ritupatil.me). The code and pixel art here are my own.
 
 ![The top of the site](java/img/preview.jpg)
 
 ## Tech
 
-Plain HTML, CSS and JavaScript. No build step and no dependencies. The pull request list refreshes from the GitHub API and falls back to the list in `index.html`.
+Plain HTML, CSS and JavaScript. No build step. [Motion](https://motion.dev) runs the animations and is included as `motion.js`. The contribution graph counts public repositories only and is read from `contributions.json`, which is updated by hand.
 
 ## Run locally
 
@@ -24,7 +26,10 @@ npx serve .
 java/
   index.html    page content
   style.css     dark and light themes
-  script.js     theme, plain-text view, pull requests, skyline
+  projects.html all projects, in tin trunks
+  common.js     sound, theme, parrot, mustard field
+  home.js       skyline, game, lantern, cassette, contribution graph
+  projects.js   trunks
   llms.txt      plain-text profile, shown in the "Agent" view
   img/          screenshots and photo
 ```
