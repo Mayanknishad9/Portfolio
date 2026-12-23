@@ -3,9 +3,12 @@
 > Software engineer in Lucknow, India. Builds open source developer tools and machine learning products.
 
 ## Work
-- xAI, Software Engineering Expert (May 2026 to now): creates software engineering datasets used to train, evaluate and debug large language models.
-- Infosys Springboard, Software Engineering Intern (Sept to Dec 2025): built FraudGuard, a fraud detection demo with a FastAPI model service and a Next.js dashboard.
+- xAI, Software Engineering Expert (May to Dec 2026): created software engineering datasets used to train, evaluate and debug large language models.
+- Matiyari Technology, Technical Specialist, part-time (Mar 2025 to now): leads R&D and pilot planning for KAAI, an air purifier that uses living microalgae.
+- Infosys Springboard, Software Engineering Intern (2025): built FraudGuard, a fraud detection demo with a FastAPI model service and a Next.js dashboard.
 - Edunet Foundation, Frontend Developer Intern (Aug to Sept 2025): built reusable React and Redux components for an e-learning platform.
+- Cisco Networking Academy, Networking Intern (May to July 2025): simulated enterprise networks with OSPF and VLANs.
+- Next: joining micro1 as an expert.
 
 ## Projects
 - agentleak: finds API keys and passwords that AI coding agents saved in their local logs, and redacts them. Go. https://github.com/Mayanknishad9/agentleak
