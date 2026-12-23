@@ -121,8 +121,31 @@ a.job:hover, .box:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(-
 .btn:active, .all:active { scale: .97 }
 .work article { padding: 20px }
 .shot { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 2 }
-.shot img, .shot canvas { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s }
-.box:hover :is(.shot img, .shot canvas) { scale: 1.03 }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s }
+.box:hover .shot img { scale: 1.03 }
+/* Banners made of page elements, so they follow the theme */
+.day, .chart { width: 100%; height: 100%; background: var(--hover) }
+.day { display: flex; flex-direction: column; font-size: 13.5px }
+.day b { font-weight: 600 }
+.day i { font-style: normal }
+.day .top { display: flex; justify-content: space-between; align-items: center; padding: 0 14px; height: 25%; background: #d9342b; color: #fff; font-size: 15px }
+.day .top i { font-size: 12px; font-weight: 500 }
+.day .row { flex: 1; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; padding: 0 14px }
+.day .row + .row { border-top: 1px solid var(--line) }
+.day time { color: var(--soft) }
+.day .row i { padding: 3px 8px; border-radius: 7px; font-size: 12px; font-weight: 500; background: color-mix(in srgb, var(--tag) 16%, transparent); color: color-mix(in srgb, var(--tag) 60%, var(--ink)) }
+.day .in { --tag: #e5483c }
+.day .short { --tag: #e0a020 }
+.chart text { font-size: 12px; fill: var(--soft) }
+.chart .big { font-size: 17px; font-weight: 600; fill: var(--ink) }
+.chart .name.new { fill: var(--now); font-weight: 600 }
+.tick { stroke: var(--line); stroke-dasharray: 2 4 }
+.line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+.line.old { stroke: var(--soft) }
+.line.new { stroke: var(--now); stroke-width: 3 }
+.dot.old { fill: var(--soft) }
+.dot.new { fill: var(--now) }
+.gap { fill: var(--now); opacity: .13 }
 .wide { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center }
 .wide .text { padding: 0 20px }
 .wide .shot { width: 348px; height: 195px; aspect-ratio: auto; border: 0 }
