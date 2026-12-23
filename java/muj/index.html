@@ -3,42 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MUJ Life | Mayank Nishad</title>
-<meta name="description" content="A small browser game by Mayank Nishad: one day as a student at Manipal University Jaipur.">
+<title>MUJ Rush | Mayank Nishad</title>
+<meta name="description" content="Late for class on the real Manipal University Jaipur campus, in 3D. A one-minute browser game by Mayank Nishad.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="../img/mayank.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="view" aria-label="Isometric pixel map of the Manipal University Jaipur campus"></canvas>
-<header id="top" hidden>
-  <p id="clock">08:47</p>
-  <p id="stats"></p>
-  <button type="button" id="mapBtn" aria-label="Campus map">Map</button>
-  <button type="button" id="sound" aria-label="Turn sound off">Sound on</button>
-  <a href="../" aria-label="Back to the portfolio">Exit</a>
-</header>
-<p id="goal" aria-live="polite" hidden></p>
-<div id="toasts" aria-live="polite"></div>
-<button type="button" id="act" hidden></button>
+<canvas id="view" tabindex="-1" aria-label="3D map of the Manipal University Jaipur campus"></canvas>
+<div id="words" aria-hidden="true"></div>
+<div id="hud" hidden>
+  <div id="clock"><i id="bar"></i><b id="time">30</b></div>
+  <p id="goal"><i id="arrow" aria-hidden="true"></i><b id="where"></b> <span id="far"></span></p>
+  <b id="score">0</b>
+  <div id="combo" hidden><b>x2</b><i id="fuse"></i></div>
+</div>
+<div id="banner" role="status" hidden></div>
 <div id="stick" aria-hidden="true" hidden><i></i></div>
-<section id="talk" hidden><canvas id="face" width="24" height="24" aria-hidden="true"></canvas><div><b id="who"></b><p id="line" aria-live="polite"></p><div id="options"></div></div><span id="more" aria-hidden="true">Space or tap</span></section>
-<dialog id="panel"></dialog>
+<nav><button type="button" id="sound">Sound on</button><a href="../">Exit</a></nav>
 <main id="title">
-  <h1>MUJ Life</h1>
-  <p>One day. One 9 a.m. class. Twelve black dots and you are out.</p>
-  <button type="button" id="begin">Start the day</button>
-  <p class="keys">Walk with arrow keys, WASD, or by tapping the ground. Space or E to talk. Shift to run.</p>
-  <p class="small">A fan-made joke by a student. Not made or approved by Manipal University Jaipur or GHS. Every person in it is invented.</p>
-  <a href="../">Back to the portfolio</a>
+  <h1>MUJ Rush</h1>
+  <p>You are late. Run past people without touching them. Every pass drops the beat.</p>
+  <button type="button" class="go" id="begin">Bhaag!</button>
+  <p id="record"></p>
+  <p class="small"><span class="keys">Arrow keys or WASD, or hold the mouse. </span><span class="thumb">Drag anywhere to run. </span>Sound on is better.</p>
+  <p class="small">A fan-made joke by a student, not made or approved by Manipal University Jaipur or GHS. Every person in it is invented. Map &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
 </main>
+<section id="over" aria-label="Result" hidden>
+  <h2 id="rank"></h2><p id="joke"></p>
+  <b id="final"></b><p id="near"></p><p id="facts"></p>
+  <button type="button" class="go" id="again">Ek aur!</button><button type="button" id="share">Challenge a friend</button>
+  <div id="dex"></div><p id="met"></p>
+</section>
 <noscript><p>This game needs JavaScript.</p></noscript>
-<script src="iso.js"></script>
-<script src="campus.js"></script>
+<script src="three.min.js"></script>
+<script src="map.js"></script>
 <script src="people.js"></script>
-<script src="sound.js"></script>
-<script src="mini.js"></script>
-<script src="story.js"></script>
-<script src="engine.js"></script>
+<script src="cast.js"></script>
+<script src="beat.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

@@ -1,3 +1,6 @@
+window.MUJ = {}
+MUJ.shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.substr(i, 2), 16) * k))).toString(16).padStart(2, '0')).join('')
+MUJ.sprite = (c, rows, ink, x = 0, y = 0) => rows.forEach((r, j) => [...r].forEach((k, i) => { if (ink[k]) { c.fillStyle = ink[k]; c.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1) } }))
 /* People, dog, pigeon, heart and talk box faces. Every pose is drawn once from rectangles, gets a dark outline and is kept.
    Only the two right-facing sides ('se' front, 'ne' back) are drawn; 'sw' and 'nw' are mirrored. */
 {

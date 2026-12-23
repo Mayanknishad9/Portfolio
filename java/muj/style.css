@@ -1,61 +1,58 @@
 @font-face { font-family: "Schibsted Grotesk"; src: url("../schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap }
-:root { --bg: #111113f0; --line: #ffffff24; --ink: #e8e8e8; --soft: #b4b4bd; --gold: #f5b041; --green: #39d353; --red: #ff6a5c }
+:root { --ink: #fff; --dark: #141317; --gold: #ffb52e; --red: #ff4d4d; --top: max(12px, env(safe-area-inset-top)) }
 * { box-sizing: border-box; margin: 0 }
 [hidden] { display: none !important }
-html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #0a0a0a; color: var(--ink); font: 15px/1.4 "Schibsted Grotesk", system-ui, sans-serif }
-button, a { font: inherit; color: inherit }
-button { cursor: pointer; border: 0 }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
-#view { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; display: block }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #0a0a0a; color: var(--ink); font: 16px/1.4 "Schibsted Grotesk", system-ui, sans-serif; -webkit-user-select: none; user-select: none }
+button, a { font: inherit; color: inherit } button { cursor: pointer; border: 0 }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px } #view:focus { outline: none }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block }
+.hero::after { content: ""; position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px 24px #ffb52ecc }
 
-#top { position: fixed; inset: max(12px, env(safe-area-inset-top)) 12px auto; display: flex; align-items: center; gap: 8px; pointer-events: none }
-#top > * { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; min-height: 38px; display: flex; align-items: center }
-#top button, #top a { pointer-events: auto; text-decoration: none }
-#top button:hover, #top a:hover { border-color: #ffffff70 }
-#clock { font-weight: 700; font-variant-numeric: tabular-nums }
-#stats { gap: 12px; margin-right: auto; font-variant-numeric: tabular-nums; white-space: nowrap }
-#stats b { font-weight: 700 }
-#stats .hot { color: var(--red) }
-#goal { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 50px); left: 12px; max-width: min(400px, 100% - 24px); padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; font-weight: 600 }
-#toasts { position: fixed; top: 108px; left: 0; right: 0; display: grid; justify-items: center; gap: 6px; pointer-events: none; padding: 0 12px }
-#toasts p { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 600; animation: pop .25s }
-#toasts .dot { border-color: var(--red); color: var(--red) }
-#toasts .good { border-color: var(--green); color: var(--green) }
-@keyframes pop { from { opacity: 0; transform: translateY(-8px) } }
+nav { position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 8px; z-index: 3 }
+nav > * { background: #141317e0; border-radius: 10px; padding: 8px 12px; min-height: 40px; font-size: 14px; font-weight: 600; text-decoration: none; display: flex; align-items: center }
+nav > :hover { background: #2c2a31 }
 
-#act { position: fixed; right: 20px; bottom: max(26px, env(safe-area-inset-bottom)); min-height: 52px; padding: 10px 20px; border-radius: 14px; background: var(--gold); color: #1a1204; font-weight: 700 }
-#stick { position: fixed; left: 22px; bottom: max(26px, env(safe-area-inset-bottom)); width: 112px; height: 112px; border-radius: 50%; background: #11111388; border: 1px solid #ffffff40; touch-action: none }
-#stick i { position: absolute; left: 33px; top: 33px; width: 46px; height: 46px; border-radius: 50%; background: #ffffffb0 }
-@media (hover: hover) and (pointer: fine) { #stick { display: none } }
+#hud > * { position: fixed; pointer-events: none }
+#clock { top: var(--top); left: 12px; width: 108px; height: 60px; border-radius: 14px; background: var(--dark); overflow: hidden; display: grid; place-items: center }
+#bar { position: absolute; inset: auto 0 0; height: 7px; background: var(--gold); transform-origin: left }
+#time { font-size: 36px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; padding-bottom: 6px }
+#clock.hot { background: var(--red) } #clock.hot #bar { background: #fff }
+#goal { top: var(--top); left: 50%; translate: -50% 0; height: 60px; display: flex; align-items: center; gap: 8px; background: var(--gold); color: #201400; border-radius: 14px; padding: 0 18px; font-size: 20px; white-space: nowrap }
+#goal b { font-weight: 900 } #far { font-variant-numeric: tabular-nums; opacity: .75 }
+#arrow { width: 0; height: 0; border: 9px solid transparent; border-left: 17px solid #201400; border-right: 0 }
+#score { top: var(--top); right: 14px; font-size: 40px; line-height: 60px; font-weight: 900; font-variant-numeric: tabular-nums; -webkit-text-stroke: 6px var(--dark); paint-order: stroke fill }
+#combo { right: 20px; top: calc(var(--top) + 74px); transform-origin: right top; text-align: right }
+#combo b { font-size: 58px; line-height: 1; font-weight: 900; color: var(--gold); -webkit-text-stroke: 8px var(--dark); paint-order: stroke fill }
+#fuse { display: block; height: 7px; border-radius: 4px; background: #fff; transform-origin: right; box-shadow: 0 0 0 2px var(--dark) }
 
-#talk { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); translate: -50% 0; width: min(620px, 100% - 24px); display: flex; gap: 14px; padding: 14px; background: #111113; border: 1px solid var(--line); border-radius: 18px; cursor: pointer; animation: pop .2s }
-#face { width: 72px; height: 72px; flex: none; image-rendering: pixelated; border-radius: 12px; background: #2a2a30 }
-#talk > div { flex: 1; min-width: 0; padding-bottom: 14px }
-#who { color: var(--gold) }
-#line { font-size: 17px; min-height: 2.8em }
-#more { position: absolute; right: 16px; bottom: 9px; font-size: 12px; color: var(--soft) }
-#options { display: grid; gap: 7px }
-#options button { text-align: left; min-height: 44px; padding: 9px 14px; border-radius: 11px; background: #222226; border: 1px solid var(--line); font-weight: 600 }
-#options button:hover, #options button:focus-visible { background: #33333a }
+#words p { position: fixed; left: 0; top: 0; margin: -20px 0 0; white-space: nowrap; pointer-events: none }
+.say::before { content: none } .say { background: #fff; color: #17151c; font-weight: 800; font-size: 18px; border-radius: 14px; padding: 6px 13px; transform: translateX(-50%); animation: say .18s }
+.say.pop { background: none; color: var(--gold); font-size: 24px; font-weight: 900; padding: 0; -webkit-text-stroke: 6px var(--dark); paint-order: stroke fill }
+.say.bad { background: var(--red); color: #fff } .say.bad.pop { background: none; color: var(--red) }
+@keyframes say { from { transform: translateX(-50%) scale(.4) } 70% { transform: translateX(-50%) scale(1.12) } }
+#banner { position: fixed; top: 15%; left: 0; right: 0; display: grid; justify-items: center; text-align: center; padding: 0 16px; pointer-events: none; animation: drop 1.7s both }
+#banner b { font-size: clamp(30px, 6.4vw, 68px); line-height: 1.02; font-weight: 900; letter-spacing: -.02em; -webkit-text-stroke: 10px var(--dark); paint-order: stroke fill }
+#banner.long b { font-size: clamp(22px, 3.2vw, 38px); max-width: 20em; text-wrap: balance }
+#banner span { font-size: 22px; font-weight: 800; color: var(--gold); -webkit-text-stroke: 6px var(--dark); paint-order: stroke fill }
+@keyframes drop { 0% { transform: scale(1.7) rotate(-3deg); opacity: 0 } 10% { transform: scale(.96) rotate(-2deg); opacity: 1 } 15%, 82% { transform: rotate(-2deg); opacity: 1 } 100% { transform: translateY(-20px) rotate(-2deg); opacity: 0 } }
+#stick { position: fixed; left: 0; top: 0; width: 110px; height: 110px; border-radius: 50%; background: #1413174d; border: 2px solid #ffffff80; pointer-events: none }
+#stick i { position: absolute; left: 30px; top: 30px; width: 46px; height: 46px; border-radius: 50%; background: #ffffffc0 }
 
-dialog { margin: auto; padding: 18px; width: min(376px, 100% - 20px); max-height: calc(100% - 20px); background: #17171a; color: var(--ink); border: 1px solid var(--line); border-radius: 20px }
-dialog::backdrop { background: #000000b0 }
-dialog.wide { width: min(720px, 100% - 20px) }
-dialog h2 { font-size: 24px; line-height: 1.15; margin-bottom: 8px; color: var(--gold) }
-dialog p { white-space: pre-line }
-dialog .pan { overflow-x: auto; margin-top: 10px }
-dialog canvas.map { width: 100%; min-width: 660px; display: block }
-.go { margin-top: 16px; min-height: 48px; padding: 10px 22px; border-radius: 13px; background: var(--gold); color: #1a1204; font-weight: 700 }
-.go + a, .go + .go { margin-left: 12px }
-
-#title { position: fixed; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: linear-gradient(#0a0a0a70, #0a0a0ae6) }
-#title h1 { font-size: clamp(56px, 13vw, 116px); line-height: .95; font-weight: 800; letter-spacing: -.03em; color: #fff }
-#title p { font-size: 19px; max-width: 30em }
-#title .keys, #title .small { font-size: 14px; color: #d0d0d6 }
-#title #begin { min-height: 54px; padding: 12px 30px; border-radius: 15px; background: var(--gold); color: #1a1204; font-weight: 700; font-size: 18px }
-@media (max-width: 600px) {
-  #top { flex-wrap: wrap } #clock { margin-right: auto } #stats { order: 1 }
-  #goal { top: calc(max(12px, env(safe-area-inset-top)) + 96px) } #toasts { top: 156px }
-  #act { bottom: 48px }
+#title, #over { position: fixed; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 20px; text-align: center; overflow: auto }
+#title { align-content: end; padding-bottom: 74px; background: linear-gradient(#0a0a0a00 30%, #0a0a0ad9 74%) }
+h1 { font-size: clamp(64px, 15vw, 156px); line-height: .9; font-weight: 900; letter-spacing: -.045em; -webkit-text-stroke: 14px var(--dark); paint-order: stroke fill }
+#title p { font-size: 20px; font-weight: 600; max-width: 32em; text-wrap: balance } #title .small { font-size: 13px; font-weight: 400; color: #dcdce2; max-width: 46em } #record:empty { display: none } #title #record { color: var(--gold) }
+.go { min-height: 64px; padding: 10px 44px; border-radius: 18px; background: var(--gold); color: #201400; font-size: 28px; font-weight: 900; box-shadow: 0 6px 0 #a8690a }
+.go:hover { translate: 0 1px; box-shadow: 0 5px 0 #a8690a } .go:active { translate: 0 6px; box-shadow: none }
+#over { background: #0a0a0acc; gap: 9px }
+#rank { font-size: clamp(34px, 7vw, 64px); line-height: 1; font-weight: 900; letter-spacing: -.03em; color: var(--gold); text-wrap: balance } #joke { font-size: 18px }
+#final { font-size: clamp(64px, 14vw, 120px); line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums } #near { font-size: 20px; font-weight: 800 } #facts, #met { color: #cfcfd6; font-size: 15px }
+#over .go { margin-top: 8px } #share { background: #2c2a31; min-height: 46px; padding: 8px 20px; border-radius: 13px; font-weight: 700; margin-top: 6px } #share:hover { background: #3a3841 }
+#dex { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 560px; margin-top: 10px }
+#dex i { width: 40px; height: 40px; border-radius: 9px; background: #26242b; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #77747f; overflow: hidden } #dex canvas { width: 40px; height: 40px; image-rendering: pixelated } #dex .new { box-shadow: 0 0 0 2px var(--gold) }
+.thumb { display: none } @media (pointer: coarse) { .keys { display: none } .thumb { display: inline } }
+@media (max-width: 620px) {
+  #clock { width: 82px; height: 50px } #time { font-size: 28px } #score { font-size: 28px; line-height: 50px } #goal { top: calc(var(--top) + 58px); left: 12px; translate: 0; height: 40px; font-size: 16px; padding: 0 13px } #combo { top: calc(var(--top) + 56px) } #combo b { font-size: 46px }
+  .say { font-size: 15px } #title p { font-size: 18px } #dex i, #dex canvas { width: 32px; height: 32px }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+@media (prefers-reduced-motion: reduce) { .say, #banner { animation: none } }

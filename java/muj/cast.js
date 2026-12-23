@@ -1,0 +1,45 @@
+/* Everyone you can run past. say: voice clip, look: a people.js outfit, odds: how often they turn up */
+window.CAST = [
+  { id: 'jaldi', name: 'Late uncle', line: 'Jaldi the, late ho gaye!', look: { hair: '#2a2024', skin: '#a56c43', top: '#f6f3ea', legs: '#f6f3ea', shoe: '#6a4630', tash: 1, kurta: 1, scarf: '#f08a24' }, odds: 3 },
+  { id: 'grout', name: 'Grout mason', line: 'Grout bhar denge!', look: { hair: '#1b1820', skin: '#8f5b38', top: '#f39c34', legs: '#6b6f7a', shoe: '#3a3030', cap: '#f4d35e', tash: 1 }, odds: 2, time: 2, note: 'Gap filled. +2s' },
+  { id: 'krrish', name: 'Speaker boy', line: 'Krrish ka gaana sunega?', look: 'boy3', odds: 2 },
+  { id: 'bachcha', name: 'Final year', line: 'Bachcha hai tu mera!', look: 'senior', odds: 2 },
+  { id: 'money', name: 'MBA bhai', line: 'Money follows, my brother!', look: { hair: '#1d1a20', skin: '#c08457', top: '#26304a', legs: '#26304a', shoe: '#1b1b22', collar: '#ffffff', specs: 1 }, odds: 2, pts: 150 },
+  { id: 'six7', name: '67 kid', line: 'Six sevennn!', look: 'boy2', odds: 2, pts: 67 },
+  { id: 'cortisol', name: 'Low cortisol guy', line: 'Low cortisol, bhai.', look: 'boy4', odds: 2, sit: true },
+  { id: 'proxy', name: 'Proxy friend', line: 'Bhai, proxy laga dena!', look: 'friend', odds: 3 },
+  { id: 'chai', name: 'Chai wala', line: 'Chai, garam chai!', look: 'chaiwala', odds: 3, boost: 3.5, note: 'Chai turbo!' },
+  { id: 'paneer', name: 'Paneer detective', line: 'Aaj paneer hai kya?', look: 'boy1', odds: 2 },
+  { id: 'reel', name: 'Reel maker', line: 'Meri reel kharab kar di yaar!', look: 'girl4', odds: 2, phone: true, pts: 100, note: 'Photobomb +100' },
+  { id: 'couple', name: 'Joggers Park couple', line: 'Bhaiya, privacy!', look: 'girl1', pair: 'boy2', odds: 1, sit: true, heart: true, note: 'Kabab mein haddi +150', pts: 150 },
+  { id: 'gym', name: 'Gym bro', line: 'Protein le, protein!', look: { hair: '#17151c', skin: '#a86d44', top: '#d8432f', legs: '#17151c', shoe: '#ffffff', shorts: 1, beard: 1 }, odds: 2, run: true },
+  { id: 'topper', name: 'Topper', line: 'Assignment submit kiya?', look: 'topper', odds: 2 },
+  { id: 'pocha', name: 'Pocha aunty', line: 'Abhi pocha lagaya hai!', look: 'aunty', odds: 2 },
+  { id: 'parcel', name: 'Delivery bhaiya', line: 'Sir, order cancel mat karna!', look: { hair: '#1b1820', skin: '#a56c43', top: '#e0453a', legs: '#2f3340', shoe: '#1b1b22', cap: '#e0453a', bag: '#e0453a' }, odds: 2, run: true },
+  { id: 'package', name: 'Package uncle', line: 'Beta, package kitna hai?', look: { hair: '#6b6670', skin: '#b37a4e', top: '#8fc3ea', legs: '#6b5a48', shoe: '#40302a', specs: 1, tash: 1, collar: '#ffffff' }, odds: 1 },
+  { id: 'fresher', name: 'Lost fresher', line: 'Bhaiya, AB1 kidhar hai?', look: 'girl2', odds: 2 },
+  { id: 'wifi', name: 'Wi-Fi seeker', line: 'Wi-Fi chal raha hai kya?', look: 'girl3', odds: 2, phone: true },
+  { id: 'cr', name: 'The CR', line: 'Class cancel ho gayi!', look: 'singer', odds: 1, time: 3, note: 'Jhooth tha. +3s' },
+  { id: 'dog', name: 'Campus dog', line: 'Bhow!', odds: 2, note: 'Your bodyguard now' },
+  { id: 'penguin', name: 'Nihilist penguin', line: '...', odds: .35, pts: 500, note: 'He has left the group. +500' },
+  { id: 'warden', name: 'The warden', line: 'Beta! ID card dikhao!', look: 'warden', odds: 0 },
+]
+/* Where a run can send you. at: metres on the map, x east and y north */
+window.PLACES = {
+  ab1: { name: 'AB1', at: [49, -106], why: ['9 AM class. AB1. Bhaag!', 'Quiz in AB1. Surprise, surprise.'] },
+  ab2: { name: 'AB2', at: [214, -38], why: ['Room changed. AB2 now.', 'Lab in AB2. You forgot the lab coat.'] },
+  ab3: { name: 'AB3', at: [6, 72], why: ['Actually it is AB3. Nobody knows why.', 'AB3. New building, same attendance.'] },
+  lhc: { name: 'LHC', at: [98, 92], why: ['Guest lecture at LHC. Free samosa.', 'LHC. Fourth floor, no lift, no mercy.'] },
+  mess: { name: 'Old Mess', at: [140, -48], why: ['Paneer at Old Mess. Six pieces left.', 'Old Mess line is only 40 people. Go!'] },
+  dome: { name: 'Dome steps', at: [184, -176], why: ['Group photo at the Dome. You are always late.', 'Dome steps. Golden hour. Reel time.'] },
+  love: { name: 'I love Manipal', at: [55, -120], why: ['Relatives want a photo at the Manipal sign.'] },
+  jog: { name: 'Joggers Park', at: [-84, -292], why: ['"Just a walk" at Joggers Park. Sure.', 'Joggers Park. Nobody there is jogging.'] },
+  ghsmess: { name: 'GHS Mess', at: [-222, -186], why: ['Mess closes in one minute. GHS Mess!'] },
+  baba: { name: 'BABA food court', at: [-111, 26], why: ['Midnight Maggi at BABA. It is a need.'] },
+  nbc: { name: 'NBC', at: [-112, 112], why: ['Friend is treating at NBC. This is not a drill.'] },
+  know: { name: 'Knowledge Center', at: [226, -58], why: ['Library at Knowledge Center. For the AC.'] },
+  g: { name: 'G block gate', at: [-150, -205], why: ['Return her notes at G block. Only the notes.'] },
+  b1: { name: 'B1 hostel', at: [-92, -122], why: ['You left the iron on. B1!', 'ID card is in the room. Back to B1.'] },
+}
+/* Ranks by score, best last */
+window.RANKS = [[0, 'Detained', 'Attendance: 12%. Even the dog has more.'], [1200, 'Medical certificate holder', 'Doctor uncle saved you again.'], [3000, 'Certified 75 Percenter', 'Not one class extra. Pure engineering.'], [6000, 'Proxy king', 'Present in five classes at once.'], [10000, 'Main character', 'The campus runs on your beat.'], [16000, 'Campus legend', 'They will name a parking shed after you.']]
