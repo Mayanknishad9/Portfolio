@@ -20,6 +20,10 @@ cd Portfolio/java
 npx serve .
 ```
 
+## Music
+
+The cassette plays `java/music.mp3` on a loop. Without that file it plays a short built-in tune.
+
 ## Structure
 
 ```

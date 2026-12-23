@@ -33,16 +33,16 @@ $('#sound').onclick = () => { muted = !muted; store.set('sound', muted ? 'off' :
   el.onclick = () => { flipTheme(); if (!pull && MOTION) Motion.animate(0, 0, { ...spring, velocity: 700, onUpdate: v => { el.style.translate = `0 ${v}px` } }); pull = 0 }
 }
 
-/* Cassette: plays a short tune written for this page. */
+/* Cassette: plays music.mp3 on a loop. Without that file it plays a short tune written for this page. */
 const TUNE = [0, 4, 7, 9, 7, 4, 2, 4, 0, 4, 7, 11, 12, 11, 7, 9, 7, 6, 4, 7, 4, 2, 0, 2, 4, 6, 7, 4, 2, 4, 0, null]
-let tapeTimer, reel = 0
+let tapeTimer, reel = 0, song
 function drawTape() {
   const c = $('#tape canvas').getContext('2d'), rows = ['.kkkkkkkkkkkkkkkkkkkk.', 'krrrrrrrrrrrrrrrrrrrrk', 'krwwwwwwwwwwwwwwwwwwrk', 'krwyyyyyyyyyyyyyyyywrk', 'krwwwwwwwwwwwwwwwwwwrk', 'krkkkkkkkkkkkkkkkkkkrk', 'krkk....kkkkkk....kkrk', 'krkk....kkkkkk....kkrk', 'krkk....kkkkkk....kkrk', 'krkk....kkkkkk....kkrk', 'krkkkkkkkkkkkkkkkkkkrk', 'krrrrrrrrrrrrrrrrrrrrk', 'krrrrkkkkkkkkkkkkrrrrk', 'krrrkkwkkkkkkkkwkkrrrk', '.kkkkkkkkkkkkkkkkkkkk.']
   c.clearRect(0, 0, 22, 15)
   sprite(c, rows, { k: '#26262b', r: '#e2574c', w: '#f4ecd8', y: '#f5b041' })
   for (const x of [4, 14]) sprite(c, reel % 2 ? ['.ww.', 'wkkw', 'wkkw', '.ww.'] : ['w..w', '.ww.', '.ww.', 'w..w'], { w: '#fff', k: '#26262b' }, x, 6)
 }
-function stopTape() { clearInterval(tapeTimer); tapeTimer = 0; $('#tape').setAttribute('aria-pressed', false); $('#tape').setAttribute('aria-label', 'Play a tune') }
+function stopTape() { clearInterval(tapeTimer); tapeTimer = 0; song?.pause(); $('#tape').setAttribute('aria-pressed', false); $('#tape').setAttribute('aria-label', 'Play a tune') }
 $('#tape').onclick = () => {
   if (tapeTimer) return stopTape()
   if (muted) { muted = false; store.set('sound', 'on'); showSound() }
@@ -54,7 +54,12 @@ $('#tape').onclick = () => {
     if (i % 8 === 4) note(110, 0, .2, .07, 'sine')
     i++; reel++; drawTape()
   }
-  step(); tapeTimer = setInterval(step, 230)
+  const spin = tapeTimer = setInterval(() => { reel++; drawTape() }, 230)
+  song ??= Object.assign(new Audio('music.mp3'), { loop: true, volume: .6 })
+  song.play().catch(() => {
+    if (tapeTimer !== spin) return // stopped before the file was found missing
+    clearInterval(spin); song = null; step(); tapeTimer = setInterval(step, 230)
+  })
   $('#tape').setAttribute('aria-pressed', true); $('#tape').setAttribute('aria-label', 'Stop the tune')
 }
 drawTape()
