@@ -49,7 +49,10 @@ canvas { image-rendering: pixelated }
 .dots [aria-pressed="true"]::before { width: 14px; background: #fff }
 .hud { position: absolute; inset: 0; font: 700 14px/1.2 ui-monospace, Consolas, monospace; color: #fff; text-shadow: 1px 1px 0 #000, 0 0 6px #000a; pointer-events: none; white-space: pre }
 .score { position: absolute; left: 16px; top: 13px }
-#card { position: absolute; inset: 44px 0 auto; text-align: center; display: grid; gap: 14px; font-size: 13px }
+#place { position: absolute; left: 14px; top: 38px; display: grid; gap: 1px; padding: 5px 9px; border-radius: 9px; background: #111c; font-size: 12px }
+#place b { font-size: 14px; color: #ffd23f }
+body:has(.playing) .parrot { visibility: hidden }
+#card { position: absolute; inset: 44px 0 auto; padding: 0 16px; white-space: normal; text-align: center; display: grid; gap: 12px; font-size: 13px }
 #card b { font-size: 27px; color: #ffd23f; letter-spacing: 1px }
 #quit { position: absolute; right: 10px; top: 9px; width: 30px; height: 30px; border-radius: 9px; background: #111c; font-size: 20px; line-height: 1; pointer-events: auto }
 

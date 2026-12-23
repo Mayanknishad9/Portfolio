@@ -123,11 +123,11 @@ fetch('https://api.github.com/search/issues?per_page=1&q=' + encodeURIComponent(
 /* Lucknow skyline: the first view is the time there now, the dots show other times of day. */
 const cv = $('#sky'), ctx = cv.getContext('2d'), PX = 2
 const still = document.createElement('canvas'), old = document.createElement('canvas')
-let sc = still.getContext('2d'), W, H, visible = true, stars = [], fade = 0, slide = 0
+let game = null, sc = still.getContext('2d'), W, H, visible = true, stars = [], fade = 0, slide = 0
 const nowThere = () => (Date.now() / 36e5 + 5.5) % 24
 const apart = (a, b) => Math.min(Math.abs(a - b), 24 - Math.abs(a - b))
 const others = [7, 12, 17.7, 21.5].sort((a, b) => apart(b, nowThere()) - apart(a, nowThere())).slice(0, 2).sort((a, b) => a - b)
-const hour = () => slide ? others[slide - 1] : nowThere()
+const hour = () => game?.on || game?.over ? STOPS[game.stop % STOPS.length].h : slide ? others[slide - 1] : nowThere()
 // hour, sky top, sky bottom, far buildings, walls, shadows
 const KEYS = [
   [0, '0a0e24', '1f2a52', '1a2142', '131930', '090c1a'],
@@ -162,6 +162,14 @@ function minaret(cx, base, w, h, wall, dark) {
   for (let y = 12; y < h; y += 13) box(cx - w / 2 - 1, base - y, w + 2, 2, dark)
   dome(cx, base - h, w / 2 + 1, wall)
 }
+function rumi(rx, g, N, D, L) {
+  box(rx - 30, g - 34, 60, 34, N); arch(rx, g, 54, 62, N)
+  for (let y = 3; y < 28; y += 4) { const half = 27 * Math.sqrt(y / 29.7); box(rx - half - 1, g - 64 + y, 1, 3, N); box(rx + half, g - 64 + y, 1, 3, N) }
+  arch(rx, g, 42, 50, D); arch(rx, g, 34, 41, N); arch(rx, g, 15, 24, L)
+  box(rx - 13, g - 22, 3, 8, D); box(rx + 10, g - 22, 3, 8, D)
+  minaret(rx - 31, g, 5, 40, N, D); minaret(rx + 31, g, 5, 40, N, D)
+  box(rx - 4, g - 69, 8, 8, N); box(rx - 1, g - 67, 2, 5, L); dome(rx, g - 69, 4, N)
+}
 function paint() {
   const h = hour(), [top, bot, far, wall, dark] = palette(h), night = isNight(h), g = H - 9
   still.width = W; still.height = H
@@ -182,19 +190,14 @@ function paint() {
   const F = css(far), N = css(wall), D = css(dark), L = night ? '#f7b955' : D
   let x = 0, s = 7
   while (x < W) { s = (s * 73 + 41) % 101; const w = 9 + s % 13, hh = 9 + s % 12; box(x, g - hh, w, hh, F); if (s % 5 === 0) dome(x + w / 2, g - hh, 4, F); if (night && s % 3 === 0) box(x + 4, g - hh + 4, 1, 2, '#c98f4a'); x += w }
+  if (game?.on || game?.over) return box(0, g, W, H - g, D) // on the run, the stops draw their own landmarks
   // Bara Imambara
   const ix = W * .7 - 168
   box(ix, g - 24, 116, 24, N); box(ix, g - 26, 116, 1, D)
   for (let i = 0; i < 10; i++) { arch(ix + 8 + i * 11.2, g, 7, 14, i % 3 ? D : L); dome(ix + 8 + i * 11.2, g - 26, 2, N) }
   minaret(ix - 5, g, 6, 52, N, D); minaret(ix + 121, g, 6, 52, N, D)
   // Rumi Darwaza
-  const rx = W * .7
-  box(rx - 30, g - 34, 60, 34, N); arch(rx, g, 54, 62, N)
-  for (let y = 3; y < 28; y += 4) { const half = 27 * Math.sqrt(y / 29.7); box(rx - half - 1, g - 64 + y, 1, 3, N); box(rx + half, g - 64 + y, 1, 3, N) }
-  arch(rx, g, 42, 50, D); arch(rx, g, 34, 41, N); arch(rx, g, 15, 24, L)
-  box(rx - 13, g - 22, 3, 8, D); box(rx + 10, g - 22, 3, 8, D)
-  minaret(rx - 31, g, 5, 40, N, D); minaret(rx + 31, g, 5, 40, N, D)
-  box(rx - 4, g - 69, 8, 8, N); box(rx - 1, g - 67, 2, 5, L); dome(rx, g - 69, 4, N)
+  rumi(W * .7, g, N, D, L)
   // Clock tower
   const tx = W * .9
   box(tx - 7, g - 10, 14, 10, N); box(tx - 5, g - 58, 10, 50, N)
@@ -230,25 +233,47 @@ function show(i) {
 }
 const turn = MOTION ? setInterval(() => { if (visible && !game) show((slide + 1) % 3) }, 9000) : 0
 
-/* Mango Run */
-let game = null, best = +store.get('mango') || 0
+/* Lucknow Run: a trip through the stops in trip.js, one every SPAN steps, then round again. */
+const SPAN = 1000
+let best = +store.get('mango') || 0
 const BOY = { k: '#24160f', s: '#c98a5b', w: '#f4efe2', o: '#f28c28', b: '#2f4a7a' }
 const TORSO = ['...kkkk..', '..kkkkkk.', '..kksskk.', '..ssssks.', '...ssss..', '..wwwww..', '.swowwws.', '.swowwws.', '..wwwww..', '..wwwww..']
 const LEGS = [['..bb.bb..', '.bb...bb.', '.k.....k.'], ['...bbb...', '...bb....', '...kk....']]
-const MANGO = ['...g.', '.yy..', 'yyyo.', 'yyoo.', '.oo..'], CRATE = ['dddddddddd', 'dllllllllb', 'dlddddddlb', 'dllllllllb', 'dlddddddlb', 'dllllllllb', 'dddddddddd']
-const fresh = () => ({ on: false, over: false, y: 0, v: 0, d: 0, got: 0, speed: 1.9, things: [], gap: 90, pop: 0 })
-const pad = n => String(Math.floor(n)).padStart(5, '0'), points = () => game.d / 8 + game.got * 50
+const CRATE = ['dddddddddd', 'dllllllllb', 'dlddddddlb', 'dllllllllb', 'dlddddddlb', 'dllllllllb', 'dddddddddd']
+const fresh = () => ({ on: false, over: false, y: 0, v: 0, d: 0, got: 0, bonus: 0, stop: 0, speed: 1.9, things: [], gap: 90, pop: 0 })
+const pad = n => String(Math.floor(n)).padStart(5, '0'), points = () => game.d / 8 + game.got * 50 + game.bonus
 function hud(title, tip, start) { $('#card b').textContent = title; $('#tip').textContent = tip; $('#start').textContent = start; $('#card').hidden = false }
+let views = []
+function drawStops() { // each landmark once, on its own canvas
+  const main = sc
+  views = STOPS.map(s => {
+    const c = document.createElement('canvas'), [, , , wall, dark] = palette(s.h)
+    c.width = s.w; c.height = H; sc = c.getContext('2d')
+    s.draw(s.w / 2, H - 9, css(wall), css(dark), isNight(s.h) ? '#f7b955' : css(dark))
+    return c
+  })
+  sc = main
+}
+function arrive(n) {
+  const s = STOPS[n % STOPS.length], mall = s === STOPS.at(-1)
+  old.width = W; old.height = H; old.getContext('2d').drawImage(still, 0, 0)
+  game.stop = n; fade = MOTION ? 1 : 0; paint()
+  $('#place b').textContent = mall ? 'You made it to LuLu Mall!' : s.name
+  $('#place span').textContent = mall ? `+500, now grab some ${s.food}` : `Grab the ${s.food}`
+  $('#place').hidden = false
+  if (MOTION) Motion.animate('#place', { opacity: [0, 1], x: [-12, 0] }, { duration: .35 })
+  if (mall) { game.bonus += 500; [523, 659, 784, 1047].forEach((f, i) => beep(f, i * .09, .14)) }
+}
 function openGame(yes) {
-  game = yes ? fresh() : null
+  game = yes ? fresh() : null; $('#place').hidden = true; paint()
   $('#banner').classList.toggle('playing', yes); $('#hud').hidden = !yes
   $$('.seg, .tools, .dots, .play').forEach(x => { x.hidden = yes })
-  if (yes) { hud('MANGO RUN', 'Jump the crates, catch the mangoes', 'Press space or tap to start'); $('#score').textContent = `00000  HI ${pad(best)}`; $('#quit').focus({ preventScroll: true }); if (!MOTION) requestAnimationFrame(loop) }
+  if (yes) { drawStops(); hud('LUCKNOW RUN', 'Charbagh to LuLu Mall. Jump the crates, eat everything.', 'Press space or tap to start'); $('#score').textContent = `00000  HI ${pad(best)}`; $('#quit').focus({ preventScroll: true }); if (!MOTION) requestAnimationFrame(loop) }
   else { $('#play').focus({ preventScroll: true }); if (!MOTION) frame(0) }
 }
 function jump() {
   if (!game) return
-  if (!game.on) { if (performance.now() < (game.wait || 0)) return; game = fresh(); game.on = true; $('#card').hidden = true; return beep(440) }
+  if (!game.on) { if (performance.now() < (game.wait || 0)) return; game = fresh(); game.on = true; $('#card').hidden = true; arrive(0); return beep(440) }
   if (game.y === 0) { game.v = 4.3; beep(520, 0, .09) }
 }
 $('#play').onclick = () => openGame(true)
@@ -266,10 +291,12 @@ function step() {
   const G = game
   if (G.on) {
     G.speed = Math.min(4.2, 1.9 + G.d / 2600); G.d += G.speed; G.gap -= G.speed
+    const at = Math.floor(G.d / SPAN + .35); if (at > G.stop) arrive(at)
     G.y = Math.max(0, G.y + G.v); G.v = G.y > 0 ? G.v - .24 : 0
     if (G.gap < 0) {
       const crate = Math.random() < .62
-      G.things.push({ x: W + 10, crate, y: crate ? 0 : 12 + Math.random() * 22, w: crate ? 10 : 5, h: crate ? 7 : 5 })
+      const food = STOPS[G.stop % STOPS.length].food, art = crate ? CRATE : FOOD[food]
+      G.things.push({ x: W + 10, crate, art, y: crate ? 0 : 12 + Math.random() * 22, w: art[0].length, h: art.length })
       G.gap = (crate ? 62 : 34) + G.speed * 14 + Math.random() * 70
     }
     for (const t of G.things) {
@@ -279,8 +306,8 @@ function step() {
         else {
           const s = points(), record = s > best
           if (record) { best = Math.floor(s); store.set('mango', best) }
-          G.on = false; G.over = true; G.wait = performance.now() + 500; beep(160, 0, .3, .08, 'sawtooth')
-          hud(record ? 'NEW BEST' : 'GAME OVER', `${G.got} mango${G.got === 1 ? '' : 'es'}, ${Math.floor(s)} points`, 'Press space or tap to run again')
+          $('#place').hidden = true; G.on = false; G.over = true; G.wait = performance.now() + 500; beep(160, 0, .3, .08, 'sawtooth')
+          hud(record ? 'NEW BEST' : 'GAME OVER', `${G.stop < STOPS.length - 1 ? `You got as far as ${STOPS[G.stop].name}` : 'You reached LuLu Mall'}. ${G.got} snack${G.got === 1 ? '' : 's'}, ${Math.floor(s)} points.`, 'Press space or tap to run again')
         }
       }
     }
@@ -290,10 +317,16 @@ function step() {
 }
 function play() {
   const g = H - 9, G = game
-  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, 0, W, H)
+  ctx.fillStyle = `rgba(0,0,0,${G.on ? .08 : .45})`
+  if (G.on || G.over) for (let n = Math.max(0, G.stop - 1); n <= G.stop + 1; n++) { const v = views[n % STOPS.length]; ctx.drawImage(v, Math.round(W * .55 + (n * SPAN - G.d) * .42 - v.width / 2), 0) }
+  ctx.fillRect(0, 0, W, H)
   ctx.fillStyle = '#5a3a22'; ctx.fillRect(0, g, W, H - g); ctx.fillStyle = '#5fae3c'; ctx.fillRect(0, g, W, 2)
   ctx.fillStyle = '#442a18'; for (let i = 0; i < W / 16 + 1; i++) ctx.fillRect(Math.round(i * 16 - G.d % 16), g + 5, 3, 1)
-  for (const t of G.things) sprite(ctx, t.crate ? CRATE : MANGO, { d: '#7a4a1e', l: '#c98f4a', b: '#7a4a1e', g: '#5fae3c', y: '#ffc62e', o: '#f28c28' }, Math.round(t.x), Math.round(g - t.y - t.h))
+  for (const t of G.things) {
+    const x = Math.round(t.x), y = Math.round(g - t.y - t.h)
+    if (!t.crate) for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) sprite(ctx, t.art, FOOD_EDGE, x + i, y + j)
+    sprite(ctx, t.art, t.crate ? { d: '#7a4a1e', l: '#c98f4a', b: '#7a4a1e' } : FOOD_INK, x, y)
+  }
   const y = Math.round(g - G.y - 13)
   sprite(ctx, TORSO, BOY, bx, y); sprite(ctx, LEGS[G.y > 0 ? 0 : G.on ? Math.floor(G.d / 14) % 2 : 1], BOY, bx, y + 10)
 }
@@ -327,6 +360,7 @@ function size() {
   W = cv.width = w; H = cv.height = h
   stars = Array.from({ length: Math.round(W / 6) }, (_, i) => [(i * 137) % W, (i * 53) % Math.round(H * .55), i])
   kite.x = W * .4; kite.y = H * .36
+  if (game) drawStops()
   paint(); frame(last)
 }
 $('#banner').addEventListener('pointermove', e => {
