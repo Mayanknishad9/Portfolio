@@ -1,0 +1,61 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("../schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap }
+:root { --bg: #111113f0; --line: #ffffff24; --ink: #e8e8e8; --soft: #b4b4bd; --gold: #f5b041; --green: #39d353; --red: #ff6a5c }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #0a0a0a; color: var(--ink); font: 15px/1.4 "Schibsted Grotesk", system-ui, sans-serif }
+button, a { font: inherit; color: inherit }
+button { cursor: pointer; border: 0 }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; display: block }
+
+#top { position: fixed; inset: max(12px, env(safe-area-inset-top)) 12px auto; display: flex; align-items: center; gap: 8px; pointer-events: none }
+#top > * { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; min-height: 38px; display: flex; align-items: center }
+#top button, #top a { pointer-events: auto; text-decoration: none }
+#top button:hover, #top a:hover { border-color: #ffffff70 }
+#clock { font-weight: 700; font-variant-numeric: tabular-nums }
+#stats { gap: 12px; margin-right: auto; font-variant-numeric: tabular-nums; white-space: nowrap }
+#stats b { font-weight: 700 }
+#stats .hot { color: var(--red) }
+#goal { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 50px); left: 12px; max-width: min(400px, 100% - 24px); padding: 8px 12px; background: var(--bg); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; font-weight: 600 }
+#toasts { position: fixed; top: 108px; left: 0; right: 0; display: grid; justify-items: center; gap: 6px; pointer-events: none; padding: 0 12px }
+#toasts p { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 600; animation: pop .25s }
+#toasts .dot { border-color: var(--red); color: var(--red) }
+#toasts .good { border-color: var(--green); color: var(--green) }
+@keyframes pop { from { opacity: 0; transform: translateY(-8px) } }
+
+#act { position: fixed; right: 20px; bottom: max(26px, env(safe-area-inset-bottom)); min-height: 52px; padding: 10px 20px; border-radius: 14px; background: var(--gold); color: #1a1204; font-weight: 700 }
+#stick { position: fixed; left: 22px; bottom: max(26px, env(safe-area-inset-bottom)); width: 112px; height: 112px; border-radius: 50%; background: #11111388; border: 1px solid #ffffff40; touch-action: none }
+#stick i { position: absolute; left: 33px; top: 33px; width: 46px; height: 46px; border-radius: 50%; background: #ffffffb0 }
+@media (hover: hover) and (pointer: fine) { #stick { display: none } }
+
+#talk { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); translate: -50% 0; width: min(620px, 100% - 24px); display: flex; gap: 14px; padding: 14px; background: #111113; border: 1px solid var(--line); border-radius: 18px; cursor: pointer; animation: pop .2s }
+#face { width: 72px; height: 72px; flex: none; image-rendering: pixelated; border-radius: 12px; background: #2a2a30 }
+#talk > div { flex: 1; min-width: 0; padding-bottom: 14px }
+#who { color: var(--gold) }
+#line { font-size: 17px; min-height: 2.8em }
+#more { position: absolute; right: 16px; bottom: 9px; font-size: 12px; color: var(--soft) }
+#options { display: grid; gap: 7px }
+#options button { text-align: left; min-height: 44px; padding: 9px 14px; border-radius: 11px; background: #222226; border: 1px solid var(--line); font-weight: 600 }
+#options button:hover, #options button:focus-visible { background: #33333a }
+
+dialog { margin: auto; padding: 18px; width: min(376px, 100% - 20px); max-height: calc(100% - 20px); background: #17171a; color: var(--ink); border: 1px solid var(--line); border-radius: 20px }
+dialog::backdrop { background: #000000b0 }
+dialog.wide { width: min(720px, 100% - 20px) }
+dialog h2 { font-size: 24px; line-height: 1.15; margin-bottom: 8px; color: var(--gold) }
+dialog p { white-space: pre-line }
+dialog .pan { overflow-x: auto; margin-top: 10px }
+dialog canvas.map { width: 100%; min-width: 660px; display: block }
+.go { margin-top: 16px; min-height: 48px; padding: 10px 22px; border-radius: 13px; background: var(--gold); color: #1a1204; font-weight: 700 }
+.go + a, .go + .go { margin-left: 12px }
+
+#title { position: fixed; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: linear-gradient(#0a0a0a70, #0a0a0ae6) }
+#title h1 { font-size: clamp(56px, 13vw, 116px); line-height: .95; font-weight: 800; letter-spacing: -.03em; color: #fff }
+#title p { font-size: 19px; max-width: 30em }
+#title .keys, #title .small { font-size: 14px; color: #d0d0d6 }
+#title #begin { min-height: 54px; padding: 12px 30px; border-radius: 15px; background: var(--gold); color: #1a1204; font-weight: 700; font-size: 18px }
+@media (max-width: 600px) {
+  #top { flex-wrap: wrap } #clock { margin-right: auto } #stats { order: 1 }
+  #goal { top: calc(max(12px, env(safe-area-inset-top)) + 96px) } #toasts { top: 156px }
+  #act { bottom: 48px }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

@@ -2,7 +2,7 @@
 
 **[Open the site](https://portfolio-red-rho-87.vercel.app)**
 
-My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small game, Lucknow Run, that travels from Charbagh to LuLu Mall, and a parrot that falls over when you touch it.
+My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small game, Lucknow Run, that travels from Charbagh to LuLu Mall, a second game, [MUJ Life](java/muj/), about a day at my university, and a parrot that falls over when you touch it.
 
 The layout is based on [Ritu Patil’s site](https://ritupatil.me). The code and pixel art here are my own.
 
@@ -33,6 +33,8 @@ java/
   projects.html all projects, in tin trunks
   common.js     sound, theme, parrot, mustard field
   home.js       skyline, game, lantern, cassette, contribution graph
+  muj/          MUJ Life: iso.js draws, campus.js is the map, people.js and sound.js, mini.js the small games,
+                story.js the plot, engine.js runs it all
   trip.js       the stops, landmarks and food in Lucknow Run
   banners.js    motion for the two project banners in index.html
   Mayank_Nishad_Resume.pdf   resume, without the phone number

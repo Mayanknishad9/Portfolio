@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUJ Life | Mayank Nishad</title>
+<meta name="description" content="A small browser game by Mayank Nishad: one day as a student at Manipal University Jaipur.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../img/mayank.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Isometric pixel map of the Manipal University Jaipur campus"></canvas>
+<header id="top" hidden>
+  <p id="clock">08:47</p>
+  <p id="stats"></p>
+  <button type="button" id="mapBtn" aria-label="Campus map">Map</button>
+  <button type="button" id="sound" aria-label="Turn sound off">Sound on</button>
+  <a href="../" aria-label="Back to the portfolio">Exit</a>
+</header>
+<p id="goal" aria-live="polite" hidden></p>
+<div id="toasts" aria-live="polite"></div>
+<button type="button" id="act" hidden></button>
+<div id="stick" aria-hidden="true" hidden><i></i></div>
+<section id="talk" hidden><canvas id="face" width="24" height="24" aria-hidden="true"></canvas><div><b id="who"></b><p id="line" aria-live="polite"></p><div id="options"></div></div><span id="more" aria-hidden="true">Space or tap</span></section>
+<dialog id="panel"></dialog>
+<main id="title">
+  <h1>MUJ Life</h1>
+  <p>One day. One 9 a.m. class. Twelve black dots and you are out.</p>
+  <button type="button" id="begin">Start the day</button>
+  <p class="keys">Walk with arrow keys, WASD, or by tapping the ground. Space or E to talk. Shift to run.</p>
+  <p class="small">A fan-made joke by a student. Not made or approved by Manipal University Jaipur or GHS. Every person in it is invented.</p>
+  <a href="../">Back to the portfolio</a>
+</main>
+<noscript><p>This game needs JavaScript.</p></noscript>
+<script src="iso.js"></script>
+<script src="campus.js"></script>
+<script src="people.js"></script>
+<script src="sound.js"></script>
+<script src="mini.js"></script>
+<script src="story.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
