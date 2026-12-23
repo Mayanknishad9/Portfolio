@@ -120,8 +120,8 @@ a.job:hover, .box:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(-
 .btn:active, .all:active { scale: .97 }
 .work article { padding: 20px }
 .shot { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 2 }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s }
-.box:hover .shot img { scale: 1.03 }
+.shot img, .shot canvas { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .5s }
+.box:hover :is(.shot img, .shot canvas) { scale: 1.03 }
 .wide { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center }
 .wide .text { padding: 0 20px }
 .wide .shot { width: 348px; height: 195px; aspect-ratio: auto; border: 0 }

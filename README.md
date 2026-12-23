@@ -33,6 +33,7 @@ java/
   projects.html all projects, in tin trunks
   common.js     sound, theme, parrot, mustard field
   home.js       skyline, game, lantern, cassette, contribution graph
+  scenes.js     pixel scenes on the project cards
   projects.js   trunks
   llms.txt      plain-text profile, shown in the "Agent" view
   img/          screenshots and photo
