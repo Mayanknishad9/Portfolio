@@ -1,0 +1,84 @@
+% Build: pdflatex resume.tex, then copy resume.pdf to ../java/Mayank_Nishad_Resume.pdf
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=10mm,bottom=9mm,left=14mm,right=14mm]{geometry}
+\usepackage{enumitem,titlesec,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Mayank Nishad - Resume},pdfauthor={Mayank Nishad}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\tabcolsep}{0pt}
+\input{glyphtounicode}\pdfgentounicode=1
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0pt}{}[\vspace{-7pt}\rule{\linewidth}{.5pt}]
+\titlespacing*{\section}{0pt}{4.5pt}{1pt}
+\setlist[itemize]{leftmargin=10pt,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt,label=\raisebox{.2ex}{\scriptsize\textbullet}}
+\newcommand{\entry}[2]{\vspace{2.2pt}#1\hfill #2\par}
+\newcommand{\skill}[2]{\makebox[29mm][l]{\textbf{#1}}\parbox[t]{\dimexpr\linewidth-29mm}{\raggedright #2\strut}\par}
+\begin{document}
+\small
+\begin{center}
+{\Large\bfseries MAYANK NISHAD}\\[2pt]
+Lucknow, Uttar Pradesh $|$ \href{https://mayanknishad.me}{mayanknishad.me}\\[1pt]
+\href{mailto:mayankn051@gmail.com}{mayankn051@gmail.com} $|$ \href{https://linkedin.com/in/mayanknishad}{linkedin.com/in/mayanknishad} $|$ \href{https://github.com/Mayanknishad9}{github.com/Mayanknishad9}
+\end{center}
+\vspace{-9pt}
+\section{Profile}
+B.Tech CSE (Data Science) student at Manipal University Jaipur, graduating 2028. Software Engineering Expert at xAI, building datasets used to train and benchmark LLMs. Ship code that gets reviewed: 8 merged pull requests in Meshery, Cloudflare, Layer5 and Keploy, a fraud detection platform at Infosys, and a live AWS service.
+\section{Technical Skills}
+\skill{Languages}{Java, Python, Go, SQL, C++, JavaScript, TypeScript, HTML/CSS, Bash}
+\skill{Backend \& Web}{FastAPI, Flask, Node.js, Express, Spring Boot, React, Next.js, Redux, Streamlit, REST APIs}
+\skill{Databases}{MongoDB, PostgreSQL, MySQL, SQLite, Oracle, vector databases}
+\skill{ML \& Data}{PyTorch, TensorFlow/Keras, scikit-learn, XGBoost, LightGBM, ONNX Runtime, Pandas, NumPy}
+\skill{LLMs}{RAG, LangChain, LangGraph, Chainlit, Gemini API, embeddings, prompt engineering, LLM evaluation}
+\skill{Cloud \& Tools}{AWS (Lambda, S3, SNS, API Gateway, EventBridge, SAM, Amplify), Docker, Kubernetes, Vercel, Git, GitLab, CI/CD, Linux, Postman}
+\skill{Core CS}{Data Structures \& Algorithms, OOP, DBMS, Operating Systems, Networking, System Design, SDLC, Agile}
+\section{Work Experience}
+\entry{\textbf{Software Engineering Expert $|$ xAI (SpacexAI)}}{May 2026 -- Present}
+\begin{itemize}
+\item Create \textbf{software engineering datasets} used to train, benchmark and improve large language models.
+\item Hired in \textbf{second year} after technical rounds on coding, system design and production pipelines.
+\end{itemize}
+\entry{\textbf{Technical Specialist (Part-time) $|$ Matiyari Technology}}{Mar 2025 -- Present}
+\begin{itemize}\item Lead \textbf{R\&D and pilot planning} for KAAI, a microalgae air purifier; drafted the incubation proposal.\end{itemize}
+\entry{\textbf{Software Engineering Intern $|$ Infosys Springboard}}{Sept 2025 -- Dec 2025}
+\begin{itemize}
+\item Built \textbf{FraudGuard}, a \textbf{full-stack fraud detection} POC: FastAPI model service and Next.js/React dashboard.
+\item Engineered 8 behavioural transaction features; Random Forest reached \textbf{92\% precision, 0.94 AUC}.
+\item Cut inference latency \textbf{below 100 ms} with \textbf{ONNX Runtime} for real-time scoring; \href{https://v0-bfsi-transaction-intelligence.vercel.app}{demo on Vercel}.
+\end{itemize}
+\entry{\textbf{Frontend Developer Intern $|$ Edunet Foundation}}{Aug 2025 -- Sept 2025}
+\begin{itemize}\item Built reusable \textbf{React/Redux} components for an e-learning platform, wired to Node.js REST APIs.\end{itemize}
+\entry{\textbf{Networking Intern $|$ Cisco Networking Academy}}{May 2025 -- Jul 2025}
+\begin{itemize}\item Simulated enterprise network topologies (\textbf{OSPF, VLANs}) and optimised subnet configurations.\end{itemize}
+\section{Projects}
+\entry{\textbf{agentleak} $|$ \textit{Go, SQLite}}{\href{https://github.com/Mayanknishad9/agentleak}{Link to GitHub}}
+\begin{itemize}\item Finds \textbf{API keys and passwords} that AI coding agents save in their local logs, and redacts them.\end{itemize}
+\entry{\textbf{School Air Alert (WeMakeDevs $\times$ AWS Hackathon)} $|$ \textit{LightGBM, AWS Lambda, SAM}}{\href{https://main.d3a50vkyiccbtm.amplifyapp.com}{Live site} $|$ \href{https://github.com/Mayanknishad9/school-air-alert}{Link to GitHub}}
+\begin{itemize}
+\item \textbf{Live site} telling Delhi principals, in \textbf{Hindi or English}, if tomorrow's school-hours air is safe outdoors.
+\item Flagged \textbf{88\%} of Very Poor/Severe school days a day ahead vs 30\% for CAMS; Lambda, EventBridge, SNS.
+\end{itemize}
+\entry{\textbf{AirCast: Air Quality Forecasting} $|$ \textit{PyTorch, FastAPI, Streamlit, Docker}}{\href{https://github.com/Mayanknishad9/AirCast}{Link to GitHub}}
+\begin{itemize}
+\item Forecasts PM2.5 72 hours ahead for 7 Indian cities, trained on \textbf{287K hourly} CPCB sensor records.
+\item Compared LSTM, GRU, PatchTST and XGBoost; GRU cut 72-h RMSE by \textbf{21\%} vs baseline on a held-out year.
+\end{itemize}
+\entry{\textbf{reclaimdev} $|$ \textit{Go}}{\href{https://github.com/Mayanknishad9/reclaimdev}{Link to GitHub}}
+\begin{itemize}\item Finds and frees the \textbf{disk space} developer tools use, from package caches to WSL and Docker disks.\end{itemize}
+\section{Open Source}
+\entry{\textbf{Meshery, Cloudflare, Layer5, Keploy} $|$ \textit{8 pull requests merged}}{\href{https://github.com/search?q=is:pr+is:merged+author:Mayanknishad9+-user:Mayanknishad9\&type=pullrequests}{Link to GitHub}}
+\begin{itemize}
+\item \textbf{Meshery:} fixed flag casing in \texttt{mesheryctl} errors, the Kanvas snapshot action and the MCP server configuration.
+\item \textbf{Keploy (Go):} fixed \textbf{resource leaks} in proxy cleanup.
+\item \textbf{Cloudflare and Layer5 docs:} fixed broken links and a product guide.
+\end{itemize}
+\section{Achievements \& Certifications}
+\begin{itemize}
+\item \textbf{FinShield 2025, IIT Hyderabad:} Top 36 of 3,000+ teams, Bank of India banking fraud hackathon.
+\item \textbf{AiroThon 2025:} Top 10. \textbf{Certifications:} IBM Full Stack Software Developer; IBM Data Analyst.
+\end{itemize}
+\section{Education}
+\entry{\textbf{Manipal University Jaipur}}{2024 -- 2028 (Expected)}
+B.Tech in Computer Science and Engineering (Data Science); GPA: 8.8 / 10\par
+\entry{\textbf{Lucknow Public School and Colleges}}{2021 -- 2023}
+PCM with Computer Science; Score: 81\%
+\end{document}

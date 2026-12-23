@@ -24,6 +24,7 @@ https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMayanknishad9+-user%3AM
 
 ## Education
 - Manipal University Jaipur, B.Tech in Computer Science and Engineering (Data Science), 2024 to 2028, GPA 8.8 / 10
+- Lucknow Public School and Colleges, PCM with Computer Science, 2021 to 2023, 81%
 
 ## Awards and certificates
 - FinShield 2025, IIT Hyderabad: top 36 of more than 3,000 teams
@@ -31,7 +32,13 @@ https://github.com/search?q=is%3Apr+is%3Amerged+author%3AMayanknishad9+-user%3AM
 - IBM Full Stack Software Developer and IBM Data Analyst, Coursera
 
 ## Skills
-Python, TypeScript, JavaScript, Go, Java, C++, SQL, React, Next.js, FastAPI, Node.js, PyTorch, scikit-learn, LightGBM, Docker, AWS
+- Languages: Java, Python, Go, SQL, C++, JavaScript, TypeScript, HTML, CSS, Bash
+- Backend and web: FastAPI, Flask, Node.js, Express, Spring Boot, React, Next.js, Redux, Streamlit, REST APIs
+- Databases: MongoDB, PostgreSQL, MySQL, SQLite, Oracle, vector databases
+- Machine learning: PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, LightGBM, ONNX Runtime, Pandas, NumPy
+- LLMs: RAG, LangChain, LangGraph, Chainlit, Gemini API, embeddings, prompt engineering, LLM evaluation
+- Cloud and tools: AWS, Docker, Kubernetes, Vercel, Git, GitLab, CI/CD, Linux, Postman
+- Computer science: Data structures and algorithms, OOP, DBMS, operating systems, networking, system design, SDLC, Agile
 
 ## Links
 - GitHub: https://github.com/Mayanknishad9
