@@ -2,7 +2,7 @@
 
 **[Open the site](https://mayanknishad.me)**
 
-My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small jump and run game, Lucknow to SpacexAI, with four levels from Charbagh station to a rocket launch, a second game, [MUJ Rush](java/muj/), a one-minute sprint across my real campus in 3D, and a parrot that falls over when you touch it.
+My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small jump and run game, My Journey, with six levels from Lucknow through Jaipur and Manipal to a rocket launch, a second game, [MUJ Rush](java/muj/), a one-minute sprint across my real campus in 3D, and a parrot that falls over when you touch it.
 
 The code and pixel art here are my own.
 
@@ -35,7 +35,7 @@ java/
   home.js       skyline, lantern, cassette, contribution graph
   muj/          MUJ Rush: map.js is the campus from OpenStreetMap, world.js raises it in 3D with three.js,
                 cast.js is who you meet, people.js draws them, beat.js is the music, game.js the rules
-  journey.js    Lucknow to SpacexAI: landmarks, levels and rules
+  journey.js    My Journey: landmarks, levels and rules
   banners.js    motion for the two project banners in index.html
   Mayank_Nishad_Resume.pdf   resume, without the phone number
   projects.js   trunks

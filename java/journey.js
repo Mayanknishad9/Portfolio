@@ -1,6 +1,6 @@
-/* Lucknow to SpacexAI: a small jump and run game in the banner. First the landmarks behind each level, then the levels, then the rules.
+/* My Journey: a small jump and run game in the banner. First the landmarks behind each level, then the levels, then the rules.
    draw(x, g, N, D, L): x is the middle, g the ground, then wall, shadow and light colours for that hour. */
-const LETTERS = { L: ['#..', '#..', '#..', '#..', '###'], U: ['#.#', '#.#', '#.#', '#.#', '###'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'], A: ['###', '#.#', '###', '#.#', '#.#'], S: ['###', '#..', '###', '..#', '###'], P: ['###', '#.#', '###', '#..', '#..'], C: ['###', '#..', '#..', '#..', '###'], E: ['###', '#..', '##.', '#..', '###'], X: ['#.#', '#.#', '.#.', '#.#', '#.#'], I: ['#', '#', '#', '#', '#'] }
+const LETTERS = { L: ['#..', '#..', '#..', '#..', '###'], U: ['#.#', '#.#', '#.#', '#.#', '###'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'], A: ['###', '#.#', '###', '#.#', '#.#'], S: ['###', '#..', '###', '..#', '###'], P: ['###', '#.#', '###', '#..', '#..'], C: ['###', '#..', '#..', '#..', '###'], E: ['###', '#..', '##.', '#..', '###'], X: ['#.#', '#.#', '.#.', '#.#', '#.#'], I: ['#', '#', '#', '#', '#'], J: ['..#', '..#', '..#', '#.#', '###'] }
 function sign(text, x, y, c) { for (const k of text) { if (k !== ' ') sprite(sc, LETTERS[k], { '#': c }, x, y); x += k === ' ' ? 3 : LETTERS[k][0].length + 1 } }
 
 const STOPS = [
@@ -63,6 +63,56 @@ const STOPS = [
     box(x - 40, g - 62, 32, 3, C); box(x - 40, g - 72, 30, 2, S); box(x - 40, g - 72, 2, 12, S)
     for (const i of [34, 50]) { box(x + i - 6, g - 20, 13, 20, C); for (let k = 0; k < 4; k++) box(x + i - 5 + k, g - 21 - k, 11 - k * 2, 1, C); box(x + i - 6, g - 12, 13, 2, S) }
   } },
+  { name: 'Hawa Mahal', w: 190, draw(x, g) {
+    const P = '#d9775f', S = '#b0553f', C = '#fbe6d2', K = '#6b2f28'
+    ;[[86, 22], [86, 18], [66, 16], [44, 14], [24, 13]].reduce((y, [half, h], n) => {
+      box(x - half, y - h, half * 2, h, P); box(x - half - 1, y - h, half * 2 + 2, 1, C); box(x - half, y - 1, half * 2, 1, S)
+      for (let i = -half + 7; i <= half - 6; i += 12) { // a bay window with its own little dome
+        if (!n) { arch(x + i, y, 8, 14, C); arch(x + i, y, 6, 12, K); continue }
+        box(x + i - 4, y - h + 3, 9, h - 4, S); box(x + i - 3, y - h + 4, 7, h - 6, C); box(x + i - 2, y - h + 5, 2, h - 8, K); box(x + i + 1, y - h + 5, 2, h - 8, K)
+        dome(x + i + .5, y - h + 3, 3, C)
+      }
+      return y - h
+    }, g)
+    for (const i of [-18, 0, 18]) dome(x + i, g - 83, i ? 4 : 6, P)
+  } },
+  { name: 'Amber Fort', w: 210, draw(x, g) {
+    const C = '#e6bd78', S = '#b98a4b', K = '#6a4526', R = '#8c6a4a', G = '#6f7f45'
+    for (let i = -104; i < 104; i++) { const h = 30 * Math.cos(i / 74) + 3 * Math.sin(i / 7) + 4; box(x + i, g - h, 1, h, R); if (i % 5 === 0) box(x + i, g - h + 4 + (i * i) % 9, 3, 2, G) }
+    const wall = (a, b, w, h) => { box(x + a, g - b - h, w, h, C); box(x + a, g - b - 1, w, 1, S); for (let i = 0; i < w - 1; i += 4) box(x + a + i, g - b - h - 2, 2, 2, C) }
+    wall(-78, 18, 156, 18); wall(-54, 34, 108, 18); wall(-24, 50, 48, 14)
+    for (let i = -70; i <= 70; i += 10) if (Math.abs(i) > 9) arch(x + i, g - 21, 4, 8, K)
+    for (let i = -46; i <= 46; i += 9) arch(x + i, g - 37, 5, 10, K)
+    for (let i = -16; i <= 16; i += 8) arch(x + i, g - 51, 4, 9, K)
+    for (const [i, b] of [[-78, 36], [78, 36], [-54, 52], [54, 52], [-24, 64], [24, 64]]) { box(x + i - 5, g - b - 6, 10, 24, C); box(x + i - 6, g - b - 7, 12, 2, S); dome(x + i, g - b - 7, 5, C) }
+    arch(x, g - 18, 15, 17, S); arch(x, g - 18, 11, 14, K)
+  } },
+  { name: 'Manipal dome block', w: 200, draw(x, g) {
+    const C = '#f3e8cb', S = '#cdb98d', K = '#3f8f98', Y = '#f2b01e', R = '#b5493a'
+    for (const a of [-94, 30]) {
+      box(x + a, g - 40, 64, 40, C); box(x + a - 1, g - 42, 66, 2, S)
+      for (let y = 0; y < 3; y++) for (let i = 4; i < 60; i += 10) { box(x + a + i, g - 37 + y * 13, 6, 8, K); box(x + a + i, g - 37 + y * 13, 6, 1, '#d8f0ee') }
+    }
+    box(x - 32, g - 46, 64, 46, C); box(x - 34, g - 48, 68, 3, S)
+    for (let i = -27; i <= 27; i += 9) { box(x + i - 1, g - 38, 3, 31, '#fffaf0'); box(x + i + 3, g - 36, 5, 29, i < 27 ? K : C) }
+    box(x - 20, g - 55, 40, 8, C); for (let i = -17; i < 18; i += 6) box(x + i, g - 53, 3, 5, K)
+    for (let y = 0; y < 21; y++) { const h = 20 * Math.sqrt(1 - (y / 21) ** 2); box(x - h, g - 56 - y, h * 2, 1, Y); box(x - h * .55, g - 56 - y, 2, 1, '#ffe08a') }
+    box(x, g - 82, 1, 6, S); box(x - 8, g - 47, 15, 9, R); sign('MUJ', x - 7, g - 45, '#fff')
+    for (let i = 0; i < 4; i++) box(x - 34 - i * 3, g - 8 + i * 2, 68 + i * 6, 2, i % 2 ? '#8f3a2f' : R)
+  } },
+  { name: 'Hostels', w: 190, draw(x, g) {
+    const A = ['#d9532f', '#e8963a', '#efc04a']
+    for (const [a, floors, n] of [[-90, 5, 0], [-28, 6, 1], [34, 5, 2]]) {
+      const h = floors * 11
+      box(x + a, g - h, 56, h, '#efe3cb'); box(x + a - 1, g - h - 2, 58, 2, '#a9977a'); box(x + a + 6, g - h - 8, 9, 6, '#2c2c34')
+      for (let y = 0; y < floors; y++) for (let i = 0; i < 4; i++) {
+        const u = x + a + 1 + i * 14, v = g - h + y * 11
+        box(u, v, 13, 10, A[(i + y + n) % 3]); box(u + 4, v + 2, 5, 6, (i * 5 + y * 3 + n) % 4 ? '#ffe39a' : '#3d5a73')
+        if ((i + y) % 2) { box(u + 1, v + 7, 11, 1, '#fff3d8'); for (let k = 0; k < 11; k += 3) box(u + 1 + k, v + 7, 1, 3, '#fff3d8') }
+        if ((i * 7 + y * 5 + n) % 6 === 1) { box(u + 2, v + 6, 3, 3, '#4d8fd6'); box(u + 7, v + 6, 3, 2, '#e8445a') } // washing
+      }
+    }
+  } },
 ]
 
 const FOOD_INK = { c: '#b5653a', t: '#8a4b25', w: '#ffffff', k: '#6b3a1f', b: '#8f4a24', g: '#5fae3c', y: '#ffc62e', o: '#f28c28', r: '#e2483d', p: '#f6d8a8', s: '#d8d8e0' }
@@ -73,6 +123,10 @@ const FOOD = {
   'mango': ['...g..', '..kgg.', '.yyyy.', 'yyyyoo', 'yyyooo', '.yooo.', '..oo..'],
   'kulfi': ['.ppp.', 'ppgpp', 'pgppp', 'pppgp', 'ppppp', '..k..', '..k..'],
   'chip': ['.y.y.y.', 'ggggggg', 'yg...gy', 'gg.w.gg', 'yg...gy', 'ggggggg', '.y.y.y.'],
+  'pyaaz kachori': ['..bbbb..', '.bccccb.', 'bccpcccb', 'bcccckcb', '.bccccb.', '..bbbb..'],
+  'ghewar': ['..rgw..', '.oyoyo.', 'oyoyoyo', 'yo...oy', 'oyoyoyo', '.yoyoy.'],
+  'maggi': ['..w..w..', '.w..w...', '.yoyoyy.', 'yyogyoyy', 'rrrrrrrr', '.rwwwwr.', '..rrrr..'],
+  'cold coffee': ['....r..', '...r...', '.wwwww.', '.wpwpw.', '.ccccc.', '.tcctc.', '..ttt..'],
   'biryani': ['..o.g...', '.yywoyy.', 'ywyyowyy', 'ssssssss', '.ssssss.', '..ssss..'],
 }
 
@@ -88,6 +142,12 @@ const LEVELS = [
   { name: 'LuLu Mall', tip: 'Rooftops now. Glide far, mind the pigeons', h: 20.5, back: [4, 5], food: ['kulfi', 'biryani'], ink: ['#c9c4d6', '#5a5470', '#3f3a54', '#2f6f9a', '#ffd980'], len: 116, tea: 60, exit: 'plane',
     gaps: [[16, 6], [29, 10], [48, 7], [68, 12], [90, 8]], decks: [[23, 3, 4], [32, 3, 3], [49, 4, 4], [72, 3, 4], [77, 6, 4], [92, 4, 4]],
     blocks: [[12, 'crate', 1], [44, 'crate', 2], [64, 'crate', 1], [86, 'crate', 2], [104, 'crate', 1]], foes: [[27, 0, 'monkey', 4], [44, 5, 'pigeon', 9], [60, 4, 'pigeon', 6], [84, 0, 'monkey', 4], [99, 3, 'pigeon', 9], [102, 0, 'monkey', 3]] },
+  { name: 'Jaipur', tip: 'The Pink City. Bounce off the camels', h: 8.6, back: [8, 9], food: ['pyaaz kachori', 'ghewar'], ink: ['#e3b27a', '#a8604a', '#7f4335', '#d9775f', '#fbe6d2'], len: 118, tea: 57, exit: 'bus',
+    gaps: [[18, 4], [34, 8], [51, 5], [72, 9], [93, 6]], decks: [[11, 3, 4], [26, 3, 4], [36, 4, 4], [62, 3, 4], [67, 6, 4], [75, 3, 4], [84, 3, 5], [100, 3, 4]],
+    blocks: [[9, 'cow', 1], [31, 'crate', 2], [48, 'crate', 1], [65, 'crate', 2], [90, 'crate', 1], [107, 'crate', 1]], foes: [[28, 0, 'camel', 5], [44, 5, 'pigeon', 8], [69, 0, 'camel', 2], [66, 5, 'pigeon', 5], [87, 0, 'camel', 5], [98, 4, 'pigeon', 7], [105, 0, 'monkey', 4]] },
+  { name: 'Manipal University Jaipur', tip: 'Squash the 8 am alarms, dodge the assignments', h: 17.3, back: [10, 11], food: ['maggi', 'cold coffee'], ink: ['#7fae4a', '#8a5a3c', '#5f3c2a', '#e8963a', '#fff3d8'], len: 120, tea: 67, exit: 'plane',
+    gaps: [[20, 5], [38, 6], [55, 10], [76, 5], [97, 9]], decks: [[12, 3, 4], [28, 3, 4], [33, 6, 4], [46, 3, 4], [58, 3, 4], [69, 3, 5], [84, 3, 4], [89, 6, 4], [100, 4, 4]],
+    blocks: [[17, 'crate', 1], [36, 'crate', 2], [52, 'crate', 1], [74, 'crate', 1], [94, 'crate', 2]], foes: [[15, 0, 'alarm', 5], [34, 0, 'alarm', 7], [43, 5, 'paper', 8], [50, 0, 'alarm', 4], [72, 0, 'alarm', 2], [82, 4, 'paper', 7], [92, 0, 'alarm', 6], [105, 5, 'paper', 8]] },
   { name: 'SpacexAI', tip: 'Squash the bugs, dodge the flames, catch the rocket', h: 5.6, back: [6, 7], food: ['chip'], ink: ['#aab0c4', '#4a5068', '#343950', '#ffb347', '#2a2e42'], len: 122, tea: 62, exit: 'rocket',
     gaps: [[22, 5], [40, 8], [57, 4], [78, 11], [99, 6]], decks: [[12, 3, 4], [30, 3, 4], [35, 6, 4], [42, 3, 3], [69, 3, 5], [80, 3, 3], [85, 5, 3], [100, 4, 4]],
     blocks: [[18, 'crate', 1], [53, 'crate', 2], [75, 'crate', 1], [95, 'crate', 2]], foes: [[15, 0, 'bug', 6], [16, 0, 'fire', 0], [36, 0, 'bug', 7], [32, 0, 'fire', 0], [51, 0, 'fire', 0], [73, 0, 'bug', 6], [66, 0, 'fire', 0], [72, 3, 'bug', 3], [92, 0, 'fire', 0], [110, 0, 'bug', 4], [107, 0, 'fire', 0]] },
@@ -102,9 +162,12 @@ const BLOCK = {
 }
 const FOES = { // speed, size and the two drawings of each; every one is drawn facing left
   monkey: { v: .45, w: 11, h: 9, ink: { b: '#7b5b41', s: '#d9ab84', k: '#1d1410' }, rows: [['..bbb....b.', '.bsssb....b', '.kskbb....b', '.ssssbbbbb.', '..ssbbbbbb.', '...bbbbbbb.', '...bb..bbb.', '...bb...bb.', '..ss...ss..'], ['..bbb...b..', '.bsssb...b.', '.kskbb...b.', '.ssssbbbbb.', '..ssbbbbbb.', '...bbbbbbb.', '...bbbbbb..', '....bbbb...', '....ssss...']] },
-  auto: { v: 1, w: 22, h: 15, ink: { y: '#f5c02c', g: '#2e8b4d', k: '#1c1c1f', w: '#bfe3f2', l: '#fff3c4' }, rows: [['....yyyyyyyyyyyyyy....', '...yyyyyyyyyyyyyyyy...', '...ww.k.....k.....k...', '..www.k.....k.....k...', '..ww..k.....k.....k...', '.www..k.....k.....k...', '.ggggggggggggggggggg..', 'gggggggggggggggggggg..', 'lgggggggggggggggggggg.', 'lgggggggggggggggggggg.', 'gggggggggggggggggggggg', '.kkkkgggggggggkkkkkgg.', '.kwwk.........kwwwk...', '.kwwk.........kwwwk...', '..kk...........kkk....']] },
-  pigeon: { v: .7, w: 11, h: 8, ink: { g: '#8f95a8', d: '#5c6178', o: '#f28c28', k: '#15151c' }, rows: [['.....dd....', '.....ddd...', '.gg..ddd...', 'okggggddgg.', '.gggggggggg', '...ggggg...', '...........', '...........'], ['...........', '...........', '.gg........', 'okgggggggg.', '.ggggdddggg', '...ggddd...', '.....ddd...', '.....dd....']] },
+  auto: { v: 1, w: 22, h: 15, bounce: true, ink: { y: '#f5c02c', g: '#2e8b4d', k: '#1c1c1f', w: '#bfe3f2', l: '#fff3c4' }, rows: [['....yyyyyyyyyyyyyy....', '...yyyyyyyyyyyyyyyy...', '...ww.k.....k.....k...', '..www.k.....k.....k...', '..ww..k.....k.....k...', '.www..k.....k.....k...', '.ggggggggggggggggggg..', 'gggggggggggggggggggg..', 'lgggggggggggggggggggg.', 'lgggggggggggggggggggg.', 'gggggggggggggggggggggg', '.kkkkgggggggggkkkkkgg.', '.kwwk.........kwwwk...', '.kwwk.........kwwwk...', '..kk...........kkk....']] },
+  pigeon: { v: .7, w: 11, h: 8, flies: true, ink: { g: '#8f95a8', d: '#5c6178', o: '#f28c28', k: '#15151c' }, rows: [['.....dd....', '.....ddd...', '.gg..ddd...', 'okggggddgg.', '.gggggggggg', '...ggggg...', '...........', '...........'], ['...........', '...........', '.gg........', 'okgggggggg.', '.ggggdddggg', '...ggddd...', '.....ddd...', '.....dd....']] },
   bug: { v: .55, w: 11, h: 8, ink: { r: '#e2483d', k: '#1b1016', w: '#fff' }, rows: [['.k..k......', '..kk.rrrr..', '.kkkrrkrrr.', 'kwkkrrrrkrr', 'kkkkrkrrrrr', '.kkkrrrrkr.', '..k.k.k.k..', '.k..k.k..k.'], ['k..k.......', '.kkk.rrrr..', '.kkkrrkrrr.', 'kwkkrrrrkrr', 'kkkkrkrrrrr', '.kkkrrrrkr.', '..k.k.k.k..', '..k..k.k...']] },
+  camel: { v: .5, w: 21, h: 17, bounce: true, ink: { c: '#d9a566', d: '#a8743d', k: '#2a1a10', r: '#c4304a', y: '#ffd23f' }, rows: [['.c.c.................', '.cccc......cc........', 'ckcccc....cccc.......', 'cccccc...rrrrrr......', '...ccc..ryryryryr....', '...ccc.ccrrrrrrrcc...', '...cccccryryryryrccc.', '...cccccrrrrrrrrrcccd', '....cccccyccycyccccd.', '.....ccccccccccccccd.', '......cccccccccccc.d.', '......cc.dd...cc.dd..', '......cc..dd..cc..dd.', '.....cc...dd.cc...dd.', '.....cc...dd.cc...dd.', '.....cc...dd.cc...dd.', '.....kk...kk.kk...kk.'], ['.c.c.................', '.cccc......cc........', 'ckcccc....cccc.......', 'cccccc...rrrrrr......', '...ccc..ryryryryr....', '...ccc.ccrrrrrrrcc...', '...cccccryryryryrccc.', '...cccccrrrrrrrrrcccd', '....cccccyccycyccccd.', '.....ccccccccccccccd.', '......cccccccccccc.d.', '.......ccdd....ccdd..', '.......ccdd....ccdd..', '.......ccdd....ccdd..', '.......ccdd....ccdd..', '.......ccdd....ccdd..', '.......kkkk....kkkk..']] },
+  alarm: { v: .6, w: 11, h: 12, ink: { r: '#e2483d', w: '#fff8e6', k: '#1d1410', y: '#ffc62e' }, rows: [['yy.......yy', 'yyy.rrr.yyy', '..rrwwwrr..', '.rwwwkwwwr.', '.rwwwkwwwr.', 'rwwwwkwwwwr', 'rwwwwkkkwwr', '.rwwwwwwwr.', '.rwwwwwwwr.', '..rrwwwrr..', '..k.rrr.k..', '.kk.....kk.'], ['.yy.....yy.', '.yy.rrr.yy.', '..rrwwwrr..', '.rwwwkwwwr.', '.rwwwkwwwr.', 'rwwwwkwwwwr', 'rwwwwkkkwwr', '.rwwwwwwwr.', '.rwwwwwwwr.', '..rrwwwrr..', '...krrrk...', '...kk.kk...']] },
+  paper: { v: .75, w: 11, h: 9, flies: true, ink: { w: '#fbfaf4', g: '#9aa0b4', r: '#e2483d' }, rows: [['..wwwwwwww.', '..wrrrwwww.', '..wwwwwwww.', '.wwggggggw.', '.wwwwwwwww.', '.wggggggww.', 'wwwwwwwww..', 'wwggggwww..', 'wwwwwwwww..'], ['...........', '.wwwwwwwww.', '.wrrrwwwww.', 'wwwwwwwwwww', 'wwgggggggww', 'wwwwwwwwwww', '.wggggggww.', '.wwwwwwwww.', '...........']] },
   fire: { v: 0, w: 8, h: 24, ink: {}, rows: [] },
 }
 
@@ -129,6 +192,11 @@ const RIDES = {
     box(0, 2, 60, 18, '#dfe3ea'); box(60, 6, 2, 14, '#dfe3ea'); box(0, 0, 60, 2, '#8d93a6'); box(0, 13, 62, 3, '#d9342b')
     for (const x of [3, 17, 31, 45]) { box(x, 5, 6, 6, '#24364f'); box(x + 7, 5, 5, 14, '#b9bfcc') }
     box(56, 5, 5, 6, '#24364f'); box(0, 20, 60, 2, '#3a3e4c'); for (const x of [6, 14, 42, 50]) box(x, 21, 5, 3, '#1c1c1f')
+  } },
+  bus: { w: 52, h: 25, vx: 1.9, vy: 0, draw() {
+    box(1, 2, 50, 19, '#d9532f'); box(2, 0, 47, 2, '#f3e6cf'); box(1, 13, 50, 2, '#ffd23f'); box(46, 4, 5, 8, '#24364f'); box(50, 16, 2, 2, '#fff3c4')
+    for (let x = 4; x < 36; x += 8) box(x, 4, 6, 7, '#24364f'); box(37, 4, 7, 17, '#24364f'); box(40, 4, 1, 17, '#d9532f')
+    for (const x of [8, 40]) { box(x, 19, 6, 6, '#1c1c1f'); box(x + 2, 21, 2, 2, '#b4bacb') }
   } },
   plane: { w: 66, h: 28, vx: 2.6, vy: .9, draw() {
     box(6, 10, 50, 10, '#f3f4f8'); box(56, 11, 5, 8, '#f3f4f8'); box(61, 13, 3, 5, '#f3f4f8'); box(6, 18, 52, 2, '#b9bfcc'); box(57, 12, 4, 3, '#24364f')
@@ -196,7 +264,7 @@ function openGame(yes) {
   $$('.seg, .tools, .dots, .games').forEach(x => { x.hidden = yes })
   if (yes) {
     game = { ...world(0), state: 'title', score: 0, lives: 3, me: born(20), cam: 0, tick: 0, bits: [], safe: 0, wait: 0 }
-    size(); sceneFor(); card('LUCKNOW TO SPACEXAI', 'Four levels, from Charbagh station to the launch pad.', matchMedia('(pointer: coarse)').matches ? 'Use the buttons below. Tap to start' : 'Arrows or A and D to run, space to jump. Press space or click to start')
+    size(); sceneFor(); card('MY JOURNEY', 'Six levels: Lucknow, Jaipur, Manipal and SpacexAI.', matchMedia('(pointer: coarse)').matches ? 'Use the buttons below. Tap to start' : 'Arrows or A and D to run, space to jump. Press space or click to start')
     $('#quit').focus({ preventScroll: true }); if (!MOTION) requestAnimationFrame(loop)
   } else { game = null; size(); paint(); $('#play').focus({ preventScroll: true }); if (!MOTION) frame(0) }
 }
@@ -268,10 +336,10 @@ function step() {
     if (f.kind === 'fire') { if (f.t % 150 > 90 && m.x + m.w > f.x + 1 && m.x < f.x + 7 && m.y < f.h - 3) hurt(); continue }
     f.x += f.dir * FOES[f.kind].v
     if (f.x < f.a) f.dir = 1; else if (f.x > f.b) f.dir = -1
-    if (f.kind === 'pigeon') f.y = f.y0 + Math.sin(f.t / 22) * 9
+    if (FOES[f.kind].flies) f.y = f.y0 + Math.sin(f.t / 22) * 9
     if (f.gone || !over(m, f)) continue
     if (m.v < 0 && was >= f.y + f.h - 5) { // landed on top
-      m.y = f.y + f.h; m.flung = f.kind === 'auto'; m.v = m.flung ? 5.1 : keys.jump ? 4 : 2.8; m.kite = false
+      m.y = f.y + f.h; m.flung = !!FOES[f.kind].bounce; m.v = m.flung ? 5.1 : keys.jump ? 4 : 2.8; m.kite = false
       if (m.flung) { beep(300, 0, .09, .05); beep(380, .09, .12, .05); if (!f.hit) { f.hit = true; G.score += 100 } }
       else { f.gone = true; G.score += 100; burst(f.x + 5, f.y + 4, FOES[f.kind].ink.r || '#d8d8e0'); beep(220, 0, .1, .06, 'square', 110) }
     } else hurt()
