@@ -4,7 +4,7 @@
 
 My work, projects and merged open source pull requests on one page. The banner is a pixel drawing of the Lucknow skyline that follows the time of day there, with a kite that follows your pointer, a small jump and run game, Lucknow to SpacexAI, with four levels from Charbagh station to a rocket launch, a second game, [MUJ Rush](java/muj/), a one-minute sprint across my real campus in 3D, and a parrot that falls over when you touch it.
 
-The layout is based on [Ritu Patil’s site](https://ritupatil.me). The code and pixel art here are my own.
+The code and pixel art here are my own.
 
 ![The top of the site](java/img/preview.jpg)
 
